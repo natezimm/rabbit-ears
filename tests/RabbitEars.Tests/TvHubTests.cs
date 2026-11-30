@@ -171,7 +171,7 @@ public sealed class TvHubTests : IAsyncLifetime
         var home = await http.GetAsync("/");
         var info = await http.GetFromJsonAsync<DemoInfo>("/api/demo");
 
-        Assert.Equal(HttpStatusCode.Redirect, home.StatusCode);
+        Assert.Equal(HttpStatusCode.MovedPermanently, home.StatusCode);
         Assert.Equal("/demo", home.Headers.Location!.OriginalString);
         Assert.True(info!.Enabled);
         Assert.Equal(HttpStatusCode.NotFound, (await http.PostAsync("/api/rescan", null)).StatusCode);

@@ -71,12 +71,14 @@ if (options.Demo.Enabled)
 }
 
 // A visitor to the public demo arrives at the bare address; show them the TV, not the remote.
+// Permanent, so search engines file the demo under /demo, its canonical address, rather than
+// keeping the bare address that a temporary redirect leaves in place.
 if (options.Demo.Enabled)
 {
     app.Use((context, next) =>
     {
         if (context.Request.Path != "/") return next(context);
-        context.Response.Redirect("/demo");
+        context.Response.Redirect("/demo", permanent: true);
         return Task.CompletedTask;
     });
 }
