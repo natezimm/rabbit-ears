@@ -425,6 +425,7 @@ test('search engines and link previews find the demo page', async ({ page, box }
   expect(robots.headers()['content-type']).toContain('text/plain');
   const rules = (await robots.text()).split('\n');
   expect(rules).toContain('Allow: /$');
+  expect(rules).toContain('Allow: /api/demo$');
   expect(rules).toContain('Disallow: /api/');
 
   await page.goto(`${box.url}/demo`);

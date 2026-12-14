@@ -70,18 +70,6 @@ if (options.Demo.Enabled)
     });
 }
 
-// The public demo lives at the bare address, which is where links point and the address search
-// engines keep as canonical. /demo, its old address, moves there for good, room and all.
-if (options.Demo.Enabled)
-{
-    app.Use((context, next) =>
-    {
-        if (context.Request.Path != "/demo") return next(context);
-        context.Response.Redirect("/" + context.Request.QueryString, permanent: true);
-        return Task.CompletedTask;
-    });
-}
-
 // The Angular build (the TV screen and the phone remote) is served from wwwroot.
 app.UseDefaultFiles();
 app.UseStaticFiles();

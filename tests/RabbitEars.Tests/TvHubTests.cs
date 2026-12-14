@@ -172,10 +172,10 @@ public sealed class TvHubTests : IAsyncLifetime
         var oldAddress = await http.GetAsync("/demo?room=den");
         var info = await http.GetFromJsonAsync<DemoInfo>("/api/demo");
 
-        // The web app is not built for these tests, so the bare address only has to stay put.
+        // Neither address redirects: the bare address is canonical, and /demo, which an earlier
+        // permanent redirect may have left cached in browsers, keeps serving the page.
         Assert.Null(home.Headers.Location);
-        Assert.Equal(HttpStatusCode.MovedPermanently, oldAddress.StatusCode);
-        Assert.Equal("/?room=den", oldAddress.Headers.Location!.OriginalString);
+        Assert.Null(oldAddress.Headers.Location);
         Assert.True(info!.Enabled);
         Assert.Equal(HttpStatusCode.NotFound, (await http.PostAsync("/api/rescan", null)).StatusCode);
     }

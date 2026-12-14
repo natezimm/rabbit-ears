@@ -22,8 +22,8 @@ export const routes: Routes = [
     loadComponent: () => import('./admin/admin').then(m => m.Admin),
   },
   { path: 'tv', title: 'TV · Rabbit Ears', loadComponent: () => import('./tv/tv-screen').then(m => m.TvScreen) },
-  // The demo page: the TV, a QR code for a phone remote, and a remote on the page. On the public
-  // site the server moves /demo to the bare address, so search engines see one page.
+  // The demo page: the TV, a QR code for a phone remote, and a remote on the page. The public site
+  // shows it at the bare address too; its canonical link names that one for search engines.
   { path: 'demo', title: DEMO_TITLE, loadComponent: loadDemo },
   {
     path: 'remote',
