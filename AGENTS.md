@@ -146,7 +146,7 @@ site. `TvService` then runs one `Television` per room instead of one for the
 house: the browser makes up a room id (`tv-link.ts`, kept in `localStorage` or
 taken from `?room=`), the hub joins the matching SignalR group, and snapshots go
 to that group only. Nothing is saved, disconnected idle rooms are removed, `/api/rescan`
-is off, and `/` redirects to `/demo` (TV, remote and QR code on one page).
+is off, and `/` is the demo page (TV, remote and QR code on one page; `/demo` redirects there).
 The demo page's VCR (`core/tape-deck.ts`) plays a visitor's own files from blob
 URLs: the hub's `LoadTapes` gets only random ids and names, and `Tapes.cs` turns
 them into extra channels for that room (one per show folder, loose files on

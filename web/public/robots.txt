@@ -1,6 +1,6 @@
-# The public demo's page is /demo; the TV, remote, admin page, media and API are not for crawlers.
+# The public demo's page is the bare address; the TV, remote, admin page, media and API are not for crawlers.
 User-agent: *
-Allow: /demo
+Allow: /$
 Disallow: /tv
 Disallow: /remote
 Disallow: /admin
