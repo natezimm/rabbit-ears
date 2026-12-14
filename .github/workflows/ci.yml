@@ -181,7 +181,7 @@ jobs:
           curl -fs http://localhost:8080/api/demo | grep -q '"enabled":true'
           test "$(curl -fs http://localhost:8080/health | jq -r .checks.library)" = Healthy
           test "$(curl -fs http://localhost:8080/api/library | jq .episodes)" -gt 0
-          curl -s -o /dev/null -w '%{redirect_url}' http://localhost:8080/ | grep -q /demo
+          curl -fs http://localhost:8080/ | grep -q 'rel="canonical" href="https://rabbitears.nathanzimmerman.com/"'
       - name: Verify generated fallback release
         run: python3 scripts/verify-demo-release.py --base-url http://127.0.0.1:8080
       - name: Verify read-only approved media mount and byte ranges

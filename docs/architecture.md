@@ -35,7 +35,7 @@ flowchart LR
 
   Box --> Ffprobe["ffprobe<br/>episode lengths"]
 
-  Visitor["Demo visitor"] --> Demo["rabbitears.nathanzimmerman.com<br/>/demo: TV, remote, QR code"]
+  Visitor["Demo visitor"] --> Demo["rabbitears.nathanzimmerman.com<br/>/: TV, remote, QR code"]
   Demo --> Container["Same build in demo mode<br/>Docker behind nginx"]
 
   classDef user fill:#f8fafc,stroke:#475569,color:#0f172a

@@ -424,7 +424,8 @@ test('search engines and link previews find the demo page', async ({ page, box }
   const robots = await page.request.get(`${box.url}/robots.txt`);
   expect(robots.headers()['content-type']).toContain('text/plain');
   const rules = (await robots.text()).split('\n');
-  expect(rules).toContain('Allow: /demo');
+  expect(rules).toContain('Allow: /$');
+  expect(rules).toContain('Allow: /api/demo$');
   expect(rules).toContain('Disallow: /api/');
 
   await page.goto(`${box.url}/demo`);
@@ -450,5 +451,6 @@ test('a mistyped address on the demo points back to the demo', async ({ page, bo
   await page.goto(`${box.url}/demi`);
   await expect(page.getByRole('heading', { name: 'NO SUCH CHANNEL' })).toBeVisible();
   await page.getByRole('link', { name: 'Go to the demo' }).click();
-  await expect(page).toHaveURL(/\/demo$/);
+  await expect(page).toHaveURL(`${box.url}/`);
+  await expect(page).toHaveTitle(/90s TV/);
 });

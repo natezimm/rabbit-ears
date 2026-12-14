@@ -108,7 +108,7 @@ Every PR should pass:
 - `dotnet test`: deterministic TV/domain, contract and metadata checks
 - Media preparation tests: generated videos, rights approval, trim/codec tests once Phase 3 merges
 - Playwright Chromium: desktop and phone UX, actual browser decoding and room isolation
-- Docker image smoke: generated default clips and redirect/API health
+- Docker image smoke: generated default clips, the demo page at `/` and API health
 - **Prepared-media integration:** a disposable rights-free test pattern is converted by `prepare-demo-media.py`, mounted read-only with strict approval, and checked via the release verifier for credits and actual 206 byte ranges
 
 CI does **not** assert successful real GCP VM deployment, physical mpv/Flirc, Safari/Firefox, legal clearance, or actual home-network behavior. Record those separately. Keep the code PR separate from any media-content publication.
