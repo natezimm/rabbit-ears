@@ -98,6 +98,16 @@ jobs:
         with:
           sarif_file: ${{ steps.scan.outputs.sarif }}
           category: image
+      # Reading code scanning alerts needs more access than the run log; list the findings here too.
+      - name: List image findings
+        if: ${{ !cancelled() && steps.scan.outputs.sarif != '' }}
+        env:
+          SARIF: ${{ steps.scan.outputs.sarif }}
+        run: |
+          {
+            echo '### Image findings'
+            jq -r '.runs[].results[] | "- \(.level) `\(.ruleId)`: \(.message.text)"' "$SARIF" | sort -u
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
   # The dependencies already in the lock files, checked against today's advisories.
   audit:
