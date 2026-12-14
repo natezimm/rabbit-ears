@@ -1,0 +1,10 @@
+# Grype reads this from the repository root when security.yml scans the demo image.
+ignore:
+  # glibc local privilege escalation through setuid (AT_SECURE) programs. Ubuntu fixed it in
+  # 2.43-2ubuntu2.8, but mcr.microsoft.com/dotnet/aspnet:11.0-resolute-chiseled still ships
+  # 2.43-2ubuntu2.7. The demo image has no setuid programs or shell, runs as a non-root user, and
+  # demo/compose.yaml sets no-new-privileges. Remove this once the base image carries the fix.
+  - vulnerability: CVE-2026-136270
+    package:
+      name: libc6
+      version: 2.43-2ubuntu2.7
