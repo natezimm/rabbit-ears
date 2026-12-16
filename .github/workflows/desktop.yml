@@ -9,6 +9,7 @@ on:
     branches: [main]
   pull_request:
     paths:
+      - desktop/**
       - src/RabbitEars.Desktop/**
       - src/RabbitEars.Api/Mpv*.cs
       - src/RabbitEars.Api/mpv/**
