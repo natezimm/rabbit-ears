@@ -12,7 +12,9 @@ publish/
 dev-media/
 
 # Editor, tool and OS files
-.claude/
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
 .vs/
 .vscode/
 .idea/
@@ -31,3 +33,7 @@ demo-media/
 web/playwright-report/
 web/test-results/
 StrykerOutput/
+
+# Agent session notes and local Claude Code settings
+PROGRESS.md
+.claude/settings.local.json
