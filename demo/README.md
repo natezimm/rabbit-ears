@@ -44,8 +44,8 @@ git pull && docker compose up -d --build && python3 storage.py cleanup
 Each rebuild leaves the old image untagged and gigabytes of build cache behind,
 and the VM's disk is shared with the other apps. [`storage.py`](storage.py)
 removes untagged images and build cache more than 7 days old, and media
-releases more than 7 days old other than the active one and the newest before
-it. `python3 storage.py plan` lists what it would remove.
+releases more than 7 days old other than the active one, the newest before
+it and any newer one staged for the next switch. `python3 storage.py plan` lists what it would remove.
 
 Compose defaults to host port **8620**; set `RABBIT_EARS_DEMO_PORT` to change it
 and update nginx's upstream to match. The container still listens on 8080.
