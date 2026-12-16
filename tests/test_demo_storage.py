@@ -34,14 +34,21 @@ class DemoStorageTests(unittest.TestCase):
         self.assertEqual(storage.RETENTION_DAYS, 7)
 
     def test_old_releases_go_but_the_active_and_newest_previous_stay(self):
-        active = self.release('library-05', 30)
+        active = self.release('library-05', 5)
         self.release('library-04', 20)
         self.release('library-03', 10)
         self.release('library-02', 3)
         self.release('library-01', 40)
         stale = storage.stale_releases(active, NOW)
-        # library-02 is the rollback point; everything else past a week goes.
-        self.assertEqual(sorted(path.name for path in stale), ['library-01', 'library-03', 'library-04'])
+        # library-03 is the rollback point and library-02 may be staged; the rest are past a week.
+        self.assertEqual(sorted(path.name for path in stale), ['library-01', 'library-04'])
+
+    def test_a_staged_newer_release_does_not_take_the_rollback_point(self):
+        active = self.release('library-02', 10)
+        self.release('library-01', 20)
+        self.release('library-03', 30)
+        self.release('library-04', 0)
+        self.assertEqual([path.name for path in storage.stale_releases(active, NOW)], ['library-03'])
 
     def test_the_newest_previous_release_is_kept_however_old(self):
         active = self.release('library-02', 1)
