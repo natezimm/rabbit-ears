@@ -1,0 +1,104 @@
+name: Desktop packages
+
+# Packages the Mac and Windows launchers and smoke tests them with real mpv and ffprobe. Hosted
+# macOS runners are sometimes unavailable for long stretches, so these jobs stay off ordinary pull
+# requests: they run after each merge, weekly, on demand, and on pull requests that change the
+# launcher, the packaging or the mpv driver.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - src/RabbitEars.Desktop/**
+      - src/RabbitEars.Api/Mpv*.cs
+      - src/RabbitEars.Api/mpv/**
+      - scripts/publish-mac.sh
+      - scripts/publish-windows.ps1
+      - tests/smoke-mac.py
+      - tests/smoke-windows.ps1
+      - global.json
+      - .github/workflows/desktop.yml
+  schedule:
+    - cron: "30 7 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  mac-desktop:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: brew install mpv ffmpeg
+      - name: Record native dependency versions
+        run: |
+          uname -a
+          mpv --version
+          ffprobe -version
+      - run: dotnet test
+      - run: bash scripts/publish-mac.sh osx-arm64
+      - run: python3 tests/smoke-mac.py publish/mac/osx-arm64
+      # Tar preserves executable bits when downloaded from Actions.
+      - run: tar -czf rabbit-ears-osx-arm64.tar.gz -C publish/mac osx-arm64
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: rabbit-ears-osx-arm64
+          path: rabbit-ears-osx-arm64.tar.gz
+          retention-days: 7
+
+  windows-desktop:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install native playback dependencies
+        run: |
+          choco install mpvio.install --version=0.41.0 --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'mpv install failed' }
+          Join-Path $env:ChocolateyInstall 'lib/mpvio.install/tools' | Out-File $env:GITHUB_PATH -Append -Encoding utf8
+          choco install ffmpeg --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'FFmpeg install failed' }
+      - name: Record native versions
+        run: |
+          mpv --version
+          ffprobe -version
+          dotnet --info
+      - run: dotnet test
+      - run: ./scripts/publish-windows.ps1 win-x64
+      - run: ./tests/smoke-windows.ps1 -Package publish/windows/win-x64
+      # ARM64 is a build artifact for Parallels testing, not a claim of native validation.
+      - run: ./scripts/publish-windows.ps1 win-arm64
+      - name: Archive packages and checksums
+        run: |
+          Compress-Archive publish/windows/win-x64 rabbit-ears-win-x64.zip
+          Compress-Archive publish/windows/win-arm64 rabbit-ears-win-arm64.zip
+          Get-FileHash rabbit-ears-win-*.zip -Algorithm SHA256 | Format-Table -AutoSize | Out-File SHA256SUMS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: rabbit-ears-windows
+          path: |
+            rabbit-ears-win-*.zip
+            SHA256SUMS.txt
+          retention-days: 7

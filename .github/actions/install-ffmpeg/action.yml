@@ -7,17 +7,20 @@ runs:
   using: composite
   steps:
     # The image version changes about weekly, and with it the installed libraries the packages
-    # depend on. An older image's packages are still a useful start: apt fetches only what differs.
+    # depend on. An older image of the same Ubuntu release is still a useful start: apt fetches
+    # only what differs. Another release's packages would all be replaced, so they are not restored.
     - id: key
       shell: bash
-      run: echo "key=ffmpeg-debs-$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
+      run: |
+        echo "prefix=ffmpeg-debs-$ImageOS-" >> "$GITHUB_OUTPUT"
+        echo "key=ffmpeg-debs-$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
 
     - id: restore
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
       with:
         path: ~/ffmpeg-debs
         key: ${{ steps.key.outputs.key }}
-        restore-keys: ffmpeg-debs-
+        restore-keys: ${{ steps.key.outputs.prefix }}
 
     - shell: bash
       run: |

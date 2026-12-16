@@ -1,9 +1,14 @@
 name: Mutation testing
 
 # Stryker.NET changes the TV state machine in RabbitEars.Core one small way at a time and
-# checks that a unit test fails each time. Too slow for every pull request, so it runs weekly and on demand,
-# and reports rather than gates: the score and the surviving mutants are in the run's summary and artifact.
+# checks that a unit test fails each time. It runs on pull requests that change Core or its tests, weekly and
+# on demand, and reports rather than gates: the score and the surviving mutants are in the run's summary and artifact.
 on:
+  pull_request:
+    paths:
+      - src/RabbitEars.Core/**
+      - tests/RabbitEars.Tests/**
+      - .github/workflows/mutation.yml
   schedule:
     - cron: "0 9 * * 0"
   workflow_dispatch:
@@ -12,13 +17,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: mutation
+  group: mutation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   core:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
     env:
       DOTNET_NOLOGO: "1"
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
