@@ -4,8 +4,8 @@
     python3 storage.py plan       list what would go, change nothing
     python3 storage.py cleanup    remove it
 
-Keeps the release named in `.env`, the newest release before it (the rollback point) and anything
-younger than a week. Only folders holding a prepared `.demo-media.json` count as releases.
+Keeps the release named in `.env`, the newest release before it (the rollback point), any newer
+release (staged for the next switch) and anything younger than a week. Only folders holding a prepared `.demo-media.json` count as releases.
 """
 import argparse
 from pathlib import Path
@@ -29,14 +29,19 @@ def active_release(env):
 
 
 def stale_releases(active, now):
-    """Sibling releases of the active one past the retention window, sparing the newest previous."""
+    """Releases older than the active one and past the retention window, sparing the newest of them.
+
+    A release newer than the active one may be staged for the next switch, so it is never a target.
+    """
     active = active.resolve()
-    releases = [path for path in active.parent.iterdir()
-                if not path.is_symlink() and path.is_dir() and path.resolve() != active
-                and (path / '.demo-media.json').is_file()]
-    releases.sort(key=lambda path: path.stat().st_mtime, reverse=True)
+    active_time = active.stat().st_mtime
+    older = [path for path in active.parent.iterdir()
+             if not path.is_symlink() and path.is_dir() and path.resolve() != active
+             and (path / '.demo-media.json').is_file() and path.stat().st_mtime <= active_time]
+    older.sort(key=lambda path: path.stat().st_mtime, reverse=True)
     cutoff = now - RETENTION_DAYS * 86400
-    return sorted(path for path in releases[1:] if path.stat().st_mtime < cutoff)
+    # older[0] is the rollback point the release checklist restores.
+    return sorted(path for path in older[1:] if path.stat().st_mtime < cutoff)
 
 
 def docker_commands():
