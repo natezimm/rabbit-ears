@@ -70,8 +70,11 @@ dotnet test --filter "FullyQualifiedName~ShuffleDeckTests"                      
 - The API serves the Angular build from `wwwroot`, which is git-ignored. `dotnet run`
   alone serves a stale or missing page until the web app has been built.
 - CI's backend job fails when line coverage of `RabbitEars.Core` or `RabbitEars.Api` falls under its floor
-  (`scripts/coverage-floor.py`, table in the job summary). `mutation.yml` runs Stryker.NET over Core every
-  Sunday and on demand; it reports and never fails a build.
+  (`scripts/coverage-floor.py`, table in the job summary). `mutation.yml` runs Stryker.NET over Core on
+  pull requests that change Core or its tests, every Sunday and on demand; it reports and never fails a build.
+  `desktop.yml` builds and smoke tests the Mac and Windows packages after each merge, weekly, and on pull
+  requests that touch the launcher, packaging or mpv driver; it is kept off other pull requests because
+  hosted macOS runners are sometimes unavailable.
 - The web app is linted (angular-eslint, stylelint) and formatted (Prettier); CI fails on either.
   Design tokens (colours, type steps, radii, focus ring) live on `:root` in
   `web/src/styles.css`; use them rather than new literal values. Playwright tests in `web/e2e/` run the built Angular app
