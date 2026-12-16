@@ -95,7 +95,8 @@ generated library read-only. In version 2, only explicitly approved files listed
 in prepared metadata are discoverable or streamable; unexpected files are excluded. The server scans it at startup; no public rescan
 or admin write endpoint is enabled. To change the library, prepare/copy a new
 release directory, change the `.env` path, and recreate the container. Keep the
-old directory for rollback. To restore generated clips, run
+old directory for rollback; `python3 storage.py cleanup` removes releases more
+than 7 days old, sparing the active one and the newest before it. To restore generated clips, run
 `docker compose -f compose.yaml up -d --force-recreate --no-build`.
 
 Check the public page, its Media credits section, channel changes and seeking.

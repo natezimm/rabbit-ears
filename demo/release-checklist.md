@@ -99,7 +99,7 @@ python3 ../scripts/verify-demo-release.py --base-url http://127.0.0.1:8620
 
 The generated-only fallback must not require a mounted prepared library. Verify the actual image/port/proxy after rollback; do not delete either release until all checks pass.
 
-To roll back code **as well as media**, restore the previously recorded Git commit or image tag and match the same Compose configuration to the version of metadata it supports. Do not run destructive `docker system prune` on the shared VM as part of recovery.
+To roll back code **as well as media**, restore the previously recorded Git commit or image tag and match the same Compose configuration to the version of metadata it supports. Do not run destructive `docker system prune` on the shared VM as part of recovery. `demo/storage.py cleanup` removes untagged images more than 7 days old, which includes the image a rebuild replaced; to keep it as a rollback point, tag it first (`docker tag <image id> rabbit-ears:previous`), or rebuild from the recorded commit.
 
 ## 6. CI evidence and release status
 

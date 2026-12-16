@@ -2,7 +2,7 @@
 # built from this checkout. See demo/README.md.
 #
 #   docker compose up -d --build     build and start it; it comes back after reboots
-#   git pull && docker compose up -d --build     update after a merge
+#   git pull && docker compose up -d --build && python3 storage.py cleanup     update after a merge
 services:
   rabbit-ears:
     build: ..
