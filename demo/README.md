@@ -35,7 +35,17 @@ nginx, and a domain or subdomain pointed at it.
 3. Make sure the VM's firewall allows HTTP and HTTPS (on Google Cloud, the
    instance's "Allow HTTP/HTTPS traffic" boxes).
 
-To update after a merge: `git pull && docker compose up -d --build` in `demo/`.
+To update after a merge, in `demo/`:
+
+```bash
+git pull && docker compose up -d --build && python3 storage.py cleanup
+```
+
+Each rebuild leaves the old image untagged and gigabytes of build cache behind,
+and the VM's disk is shared with the other apps. [`storage.py`](storage.py)
+removes untagged images and build cache more than 7 days old, and media
+releases more than 7 days old other than the active one and the newest before
+it. `python3 storage.py plan` lists what it would remove.
 
 Compose defaults to host port **8620**; set `RABBIT_EARS_DEMO_PORT` to change it
 and update nginx's upstream to match. The container still listens on 8080.
