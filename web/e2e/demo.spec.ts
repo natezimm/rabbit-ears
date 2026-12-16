@@ -145,7 +145,23 @@ test('unlock respects mute set by the phone remote', async ({ page, context, box
 });
 
 test('says over the picture when the TV cannot be reached, and offers a retry', async ({ page, box }) => {
-  await page.route('**/hub/tv**', route => route.abort());
+  // The page also retries on its own every few seconds. Keep refusing until the
+  // button has been pressed, so a scheduled attempt cannot reconnect first and
+  // take the button away before the click lands.
+  await page.addInitScript(() => {
+    document.addEventListener(
+      'click',
+      event => {
+        if ((event.target as Element).closest?.('.screen-notice .retry'))
+          (window as { retryPressed?: boolean }).retryPressed = true;
+      },
+      true,
+    );
+  });
+  await page.route('**/hub/tv**', async route => {
+    const pressed = await page.evaluate(() => (window as { retryPressed?: boolean }).retryPressed === true);
+    await (pressed ? route.continue() : route.abort());
+  });
   await page.goto(`${box.url}/demo`);
   await expect(page.locator('.guide')).toHaveCount(0);
   await expect(page.locator('.screen-notice').getByRole('status')).toContainText('NO LINK');
@@ -153,7 +169,6 @@ test('says over the picture when the TV cannot be reached, and offers a retry', 
   await expect(page.locator('.lcd-big')).toHaveText('NO LINK');
   await expect(page.getByRole('button', { name: 'Channel up' })).toBeDisabled();
 
-  await page.unroute('**/hub/tv**');
   await page.locator('.screen-notice').getByRole('button', { name: 'Try again' }).click();
   await expect(page.locator('.guide').getByRole('button', { name: /02 Arthur/ })).toBeVisible();
   await expect(page.locator('.screen-notice')).toHaveCount(0);
