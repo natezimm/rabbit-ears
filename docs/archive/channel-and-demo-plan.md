@@ -33,7 +33,7 @@ Add `/admin` for the home installation. No accounts or authentication are
 introduced. All management APIs are absent in demo mode; cross-origin browser
 writes are refused. The public demo never gets write access to the lineup.
 
-An administrator can rename a display label, assign a channel number (1–999),
+An administrator can rename a display label, assign a channel number (1-999),
 enable/disable a channel, choose Default/Live/Resume/Random tune-in, exclude
 individual episodes or whole season folders, and rescan the media library.
 The UI reports browser conversion needs and preserves unsaved edits on errors.

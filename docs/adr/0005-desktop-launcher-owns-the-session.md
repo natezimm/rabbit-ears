@@ -1,38 +1,48 @@
-# 0005 — Desktop launcher owns the session
+# 5. Desktop launcher owns the session
+
+Status: accepted
 
 ## Context
 
-The Linux box uses systemd and a kiosk session. A Mac user needs to run the same
-television without system services, Linux paths or a separate frontend.
+The Linux box uses systemd and a kiosk session. A Mac or Windows user needs to
+run the same television without system services, Linux paths or a separate
+frontend.
 
 ## Decision
 
-A small .NET desktop launcher owns the API and mpv as child processes of the
-signed-in user. The launcher supports macOS and Windows. It passes explicit paths and listener
-settings to the existing API; Linux configuration defaults remain unchanged.
+A small .NET desktop launcher starts the API and mpv as child processes of the
+signed-in user, on macOS and Windows. It passes paths and listener settings to
+the existing API. Linux configuration defaults stay as they were.
 
-Profile settings and state live outside releases. A profile lock prevents concurrent
-writers. IPC uses a short private Unix socket directory on Mac and a random local named
-pipe on Windows. Executables receive argument
-lists, never interpolated shell commands. The listener is loopback-only unless the
-user explicitly enables LAN access. Desktop standby cannot shut down the computer.
-
-Closing mpv, cancelling the launcher or losing either child ends the session. SIGTERM
-allows the Mac API to save; a private stdin command or EOF stops the Windows API; a bounded timeout escalates only for the owned child. Failed
-startup unwinds the same way. Crashes report logs instead of relaunching indefinitely.
+- Profile settings and state live outside the release folder. A profile lock
+  stops two launchers from writing the same state.
+- The API and mpv talk over a private Unix socket in a short directory on a
+  Mac, and over a local named pipe with a random name on Windows.
+- The launcher starts programs with argument lists, never with shell command
+  strings.
+- The API listens on loopback only, unless the user turns on LAN access.
+  Desktop standby cannot shut down the computer.
+- Closing mpv, cancelling the launcher or losing either child ends the session.
+  On a Mac, SIGTERM lets the API save. On Windows, a private stdin command or
+  EOF stops the API. After a timeout the launcher kills only its own child.
+  A failed startup stops the children the same way.
+- After a crash the launcher reports the logs and does not relaunch.
 
 ## Consequences
 
-The existing state machine, native player and browser remote remain authoritative.
-Mac packages include a self-contained API, launcher and built web UI, while mpv and
-ffmpeg remain external prerequisites. Signing, notarization, native installers,
-and autostart are separate work. Native CI can test
-processes and IPC; actual graphics, sound and OS prompts need manual Mac validation.
+The state machine, the mpv player and the browser remote do not change.
 
-Windows uses the same JSON protocol over `NamedPipeClientStream`, with bounded,
-cancellable connection attempts and anonymous client impersonation. mpv enforces
-the pipe access controls. mpv uses TokenUser as owner, whereas .NET compares
-TokenOwner, which can be Administrators on an elevated client. A desktop-only
-stdin lifetime avoids exposing HTTP shutdown or broadcasting console signals to
-unrelated processes. Windows x64 CI exercises the real package; the ARM64 package
-is a candidate for Parallels testing, not a claim of hardware validation.
+A Mac package holds a self-contained API, the launcher and the built web app.
+mpv and ffmpeg are installed separately. Signing, notarization, native
+installers and autostart are separate work. CI on each platform can test the
+processes and the IPC; graphics, sound and system prompts need a manual check
+on a Mac.
+
+Windows uses the same JSON protocol over `NamedPipeClientStream`, with
+connection attempts that time out and can be cancelled, and anonymous client
+impersonation. mpv enforces the pipe's access controls. mpv uses TokenUser as
+the owner, while .NET compares TokenOwner, which can be Administrators on an
+elevated client. The stdin lifetime, used only by the desktop package, avoids
+an HTTP shutdown endpoint and avoids sending console signals to unrelated
+processes. Windows x64 CI runs the real package. The ARM64 package is built for
+testing in Parallels and has not been tested on ARM hardware.

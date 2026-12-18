@@ -5,7 +5,7 @@
 #   bash scripts/deploy.sh YOU@rabbitears.local --test-clips   ...and copy the test shows too
 #   bash scripts/deploy.sh --no-build                          reuse the last build
 #
-# The address is remembered after the first run, so an update is just
+# The address is remembered after the first run, so an update is
 # `bash scripts/deploy.sh`. The box asks for your password up to twice: once to
 # connect and once for sudo. Re-running is safe; it keeps your settings and shows.
 set -euo pipefail

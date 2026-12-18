@@ -8,7 +8,7 @@ Each show folder remains the permanent identity of a channel. Change its
 display name here instead of renaming the folder, which would change both
 the channel identity and episode IDs. Existing saved positions remain compatible.
 
-- Edit a display name and optional channel number (1–999). Numbers determine
+- Edit a display name and optional channel number (1-999). Numbers determine
   the dial order. Blank numbers fill available slots starting at 2. Reserved
   custom numbers are not assigned to automatic channels.
 - Turn **On the dial** off to hide a channel without deleting any media.
@@ -20,7 +20,7 @@ the channel identity and episode IDs. Existing saved positions remain compatible
   the editor so it can be restored. Season folders are relative directory paths,
   not season numbers inferred from filenames.
 - Choose **Save lineup** to apply all edits. Connected TV and remote clients
-  receive the new lineup automatically. If the current video is excluded, the
+  receive the new lineup over SignalR. If the current video is excluded, the
   box picks another eligible video; an empty lineup shows NO CHANNELS.
 - Choose **Rescan folders** after copying files. Save or discard unsaved edits
   first. Missing source folders keep their settings for when the drive returns.

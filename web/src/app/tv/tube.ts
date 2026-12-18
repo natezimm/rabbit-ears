@@ -30,7 +30,7 @@ const REPORT_MS = 2000;
 const LOAD_TIMEOUT_MS = 12_000;
 /** Playback that has not moved for this many reports is treated as a dead file. */
 const STALLED_REPORTS = 6;
-/** A resume point this close to the end starts here instead, so the episode simply ends. */
+/** A resume point this close to the end starts here instead, so the episode ends. */
 const END_GUARD_SECONDS = 0.5;
 /** After a backend restart, how far apart "what is playing" may be and still count as the same thing. */
 const ADOPT_WINDOW_SECONDS = 30;
@@ -137,7 +137,7 @@ export class Tube {
     this.blocked = false;
     this.listener.soundBlocked(false);
     this.applySound();
-    // Unmuting can pause autoplay; retry play inside the actual user gesture.
+    // Unmuting can pause autoplay; retry play inside the user gesture.
     if (this.live >= 0 && this.effect === 'none') void this.start(this.decks[this.live]);
   }
 
@@ -237,7 +237,7 @@ export class Tube {
     } catch (error) {
       // A superseded deck must not change the current TV's audio prompt.
       if (this.live < 0 || this.decks[this.live] !== deck) return;
-      // AbortError just means a newer request got in first.
+      // AbortError means a newer request got in first.
       if (!(error instanceof DOMException) || error.name !== 'NotAllowedError') return;
       // No key has been pressed yet, so the browser will not play sound. Play
       // silently until one is. The kiosk launches with autoplay allowed and

@@ -42,8 +42,8 @@ OTEL_EXPORTER_OTLP_ENDPOINT=https://otlp-gateway-<region>.grafana.net/otlp
 OTEL_EXPORTER_OTLP_HEADERS=Authorization=Basic%20<base64 of instance id:token>
 ```
 
-Grafana Cloud shows both under **Connections → OpenTelemetry (OTLP)**; its free tier is far more than the demo
-needs. For a box, uncomment the same lines in `/etc/rabbitears/box.env` and `sudo systemctl restart rabbitears`.
+Grafana Cloud shows both under Connections, in OpenTelemetry (OTLP). Its free tier covers the demo's
+volume. For a box, uncomment the same lines in `/etc/rabbitears/box.env` and `sudo systemctl restart rabbitears`.
 Any OTLP receiver works, such as a local .NET Aspire dashboard
 (`docker run --rm -p 18888:18888 -p 4318:18890 mcr.microsoft.com/dotnet/aspire-dashboard:13.6.5`, then
 `OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318`).

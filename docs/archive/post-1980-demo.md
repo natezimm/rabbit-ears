@@ -1,4 +1,4 @@
-# 1980–1999 color-and-sound demo
+# 1980-1999 color-and-sound demo
 
 The public-demo brief is **original footage made from 1980 through 1999,
 inclusive**, with color picture and audible original sound. Upload, restoration
@@ -17,8 +17,8 @@ sets and sound. Listen to and watch the exact selected file before approval.
 | --- | --- | --- |
 | Video Teletraining | [FAA / Public.Resource.Org](https://archive.org/details/gov.ntis.ava20236vnb1), 1994; listed color and sound with a public-domain notice. File `ava20236vnb1_512kb.mp4`, listed 320×240, 1109.08 seconds. Period communications/training programming. | Download, verify date in credits, inspect original audio and third-party material, choose an engaging excerpt. |
 | Wake Turbulence Avoidance | [FAA / Public.Resource.Org](https://archive.org/details/gov.ntis.ava19661vnb1), 1995; listed color and sound with a public-domain notice. Re-enactments and animation about aviation. File `gov.ntis.ava19661vnb1_512kb.mp4`, listed 320×240, 1455.96 seconds. | Inspect exact producer/partner credits, soundtrack and reuse basis; verify color, audio and excerpt quality. |
-| An Ax to Grind — Part 1 | [USDA Forest Service / Public.Resource.Org](https://archive.org/details/gov.usda.fs.mtdc.0823-2d01-mtdc.1.1), date/year fields say 1998 while description says 1999. Both fall within the brief; listed color, sound and CC0. File `gov.usda.fs.mtdc.0823-2d01-mtdc.1.1_512kb.mp4`, listed 320×240, 1776.61 seconds. Outdoor instructional programming. | Resolve the exact edition/year from the video, check original sound and credits, choose period live footage instead of historical inserts. |
-| Man and Safety — Animated | [Department of Defense / Public.Resource.Org](https://archive.org/details/gov.dod.dimoc.600519), date field 1984, CC0 metadata. File `gov.dod.dimoc.600519_512kb.mp4`, listed 320×240, 2698.63 seconds. Potential period animation. | No color/sound fields in the inspected metadata. Check both in the actual file and establish the original production date before selecting it. |
+| An Ax to Grind, Part 1 | [USDA Forest Service / Public.Resource.Org](https://archive.org/details/gov.usda.fs.mtdc.0823-2d01-mtdc.1.1), date/year fields say 1998 while description says 1999. Both fall within the brief; listed color, sound and CC0. File `gov.usda.fs.mtdc.0823-2d01-mtdc.1.1_512kb.mp4`, listed 320×240, 1776.61 seconds. Outdoor instructional programming. | Resolve the exact edition/year from the video, check original sound and credits, choose period live footage instead of historical inserts. |
+| Man and Safety: Animated | [Department of Defense / Public.Resource.Org](https://archive.org/details/gov.dod.dimoc.600519), date field 1984, CC0 metadata. File `gov.dod.dimoc.600519_512kb.mp4`, listed 320×240, 2698.63 seconds. Potential period animation. | No color/sound fields in the inspected metadata. Check both in the actual file and establish the original production date before selecting it. |
 
 All dimensions and durations in this table come from archive metadata and must
 be measured from downloaded bytes before scheduling. An archive license label
@@ -42,7 +42,7 @@ the end). This is a spot check, not a full watch-through or soundtrack review.
   includes historical black-and-white imagery. Exclude historical inserts and
   resolve the exact edition date before selecting an excerpt.
 
-Decoded audio from 03:00–03:30 has peak levels of -4.5, -2.1 and -0.2 dBFS
+Decoded audio from 03:00-03:30 has peak levels of -4.5, -2.1 and -0.2 dBFS
 respectively. This establishes non-silence in those samples only; it does not
 establish speech intelligibility, original soundtrack provenance or clearance.
 No media has been deployed or approved by these checks.
@@ -57,9 +57,9 @@ Downloaded-source SHA-256 values (for reproducing the review):
 
 ## Excluded or held sources
 
-- **Big Buck Bunny / Tears of Steel:** outside 1980–1999. Removed from the
+- **Big Buck Bunny / Tears of Steel:** outside 1980-1999. Removed from the
   candidate manifest; do not ask for approval of these modern films again.
-- **CNN Discovery STS-31 coverage:** the proposed “NASA” item
+- **CNN Discovery STS-31 coverage:** the proposed "NASA" item
   [capture-a-6536](https://archive.org/metadata/capture-a-6536) explicitly identifies
   copyrighted CNN coverage. Do not use it or restore the removed silent NASA clips.
 - **Computer Chronicles / Net Cafe:** strong visual matches, but check each exact
@@ -67,7 +67,7 @@ Downloaded-source SHA-256 values (for reproducing the review):
   [Net Cafe: Disinformation on the Web](https://archive.org/details/nc119_disinformation)
   identifies a 1997 broadcast but carries BY-NC-ND terms, not unrestricted CC BY.
   Keep these on hold for permission covering intended portfolio streaming and edits.
-- **National Parks: An American Legacy (1992):** its checked 11:00–12:00 excerpt
+- **National Parks: An American Legacy (1992):** its checked 11:00-12:00 excerpt
   contains older black-and-white footage. The compilation date is insufficient;
   any different excerpt requires underlying-date, color, audio and rights review.
 
@@ -75,7 +75,7 @@ Downloaded-source SHA-256 values (for reproducing the review):
 
 - Government websites can contain third-party footage, music, logos and other
   restricted material. Follow [NASA's media rules](https://www.nasa.gov/nasa-brand-center/images-and-media/)
-  for the exact asset, not a blanket “100% public domain” assertion.
+  for the exact asset, not a blanket "100% public domain" assertion.
 - [Copyright Office Circular 3](https://www.copyright.gov/circs/circ03.pdf)
   distinguishes notice requirements through February 28, 1989 from later works.
   January 1, 1978 is not a shortcut for clearing a particular recording.
@@ -127,7 +127,7 @@ covers those. Version 1 remains a local compatibility path, not a public release
    new library using [the existing guide](../../demo/real-media.md). Verify credits,
    range requests, phone control and isolated rooms. Keep port **8620** and the
    generated rollback library. A merge alone does not publish any videos.
-4. Expand the lineup using additional verified 1980–1999 recordings. Keep modern
+4. Expand the lineup using additional verified 1980-1999 recordings. Keep modern
    or AI-generated clips out of the period footage selection. Original interface
    effects and short Rabbit Ears station IDs can be considered separately after
    the actual programming fits the brief.

@@ -41,7 +41,7 @@ public sealed class LibraryScanner(BoxOptions options, ILogger<LibraryScanner> l
             return Library.Empty;
         }
 
-        // Version 2 public-demo libraries are allowlisted, not merely credited.
+        // Version 2 public-demo libraries are allowlisted as well as credited.
         // When metadata exists but is corrupt, fail closed. Generated fallback has no metadata.
         var approvedPaths = DemoApprovedPaths(root);
         var playable = new HashSet<string>(options.VideoExtensions, StringComparer.OrdinalIgnoreCase);

@@ -3,7 +3,7 @@
 The public demo runs the [`Dockerfile`](../Dockerfile) at the repository root:
 the whole app in one container, in demo mode, with clips generated at build
 time. Every visitor gets a TV of their own and nothing is saved, so it needs no
-volume and no settings. CI builds and smoke-tests the image on every change, including a disposable read-only mount containing an approved **generated** fixture. No third-party video is downloaded or added to the image.
+volume and no settings. CI builds and smoke-tests the image on every change, including a disposable read-only mount containing an approved generated fixture. No third-party video is downloaded or added to the image.
 
 ## Run it on a server
 
@@ -47,19 +47,19 @@ removes untagged images and build cache more than 7 days old, and media
 releases more than 7 days old other than the active one, the newest before
 it and any newer one staged for the next switch. `python3 storage.py plan` lists what it would remove.
 
-Compose defaults to host port **8620**; set `RABBIT_EARS_DEMO_PORT` to change it
+Compose defaults to host port 8620; set `RABBIT_EARS_DEMO_PORT` to change it
 and update nginx's upstream to match. The container still listens on 8080.
 
 ## Use real content
 
-Select footage produced in **1980–1999 (inclusive)**, with clear picture quality and
+Select footage produced from 1980 through 1999, with clear picture quality and
 audible original sound. Verify the exact video and soundtrack before release.
 
 [real-media.md](real-media.md) covers the source/rights manifest, laptop-side
 preparation, read-only library mount, credits, and rollback. No application
 rebuild is needed to replace media once this version is installed. When using
 the media override, include both Compose files in update commands as documented
-there. Use the [release checklist](release-checklist.md) to stage a new immutable library, run the [release verifier](../scripts/verify-demo-release.py) and roll back without disturbing the other apps on the VM. The [implementation plan](../docs/archive/channel-and-demo-plan.md) covers this
+there. Use the [release checklist](release-checklist.md) to stage a new library in its own directory, run the [release verifier](../scripts/verify-demo-release.py) and roll back without disturbing the other apps on the VM. The [implementation plan](../docs/archive/channel-and-demo-plan.md) covers this
 and the home channel editor. The rights workflow is in
 [media rights](../docs/media-rights.md).
 
@@ -79,10 +79,10 @@ with 30 visitors each on their own TV (measured before the current room cap);
 (`Box:Demo:IdleMinutes`) and at most 10 run at once (`Box:Demo:MaxTvs`); see
 [protection.md](protection.md) for the other limits. The image is about 450 MB
 on disk. Each visitor streams video at up to about 1.2 Mbit/s,
-which is the cost worth watching on a metered VM.
+and that transfer is the main cost on a metered VM.
 
-Building is the heavy part: the Angular and .NET builds can briefly want a
-gigabyte or more. On a small VM that already runs other sites, add swap first
+Building is the heavy part: the Angular and .NET builds can use a
+gigabyte or more for a few minutes. On a small VM that already runs other sites, add swap first
 if it has none (`sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile &&
 sudo mkswap /swapfile && sudo swapon /swapfile`).
 

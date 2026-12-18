@@ -22,7 +22,7 @@ the media folder.
 
 ## Consequences
 
-- The TV page and every remote always agree; a client that reconnects simply
+- The TV page and every remote always agree; a client that reconnects
   takes the next snapshot.
 - TV behaviour is unit tested by single-stepping `Television`
   (`TelevisionTests.cs`) with no web host or real clock.

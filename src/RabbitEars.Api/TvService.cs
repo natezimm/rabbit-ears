@@ -506,7 +506,7 @@ public sealed partial class TvService : BackgroundService
 
     private void Save()
     {
-        // Demo televisions belong to passing visitors; there is nothing worth keeping.
+        // Demo televisions last only as long as a visitor, so nothing is saved.
         if (Demo) return;
 
         // One writer at a time: the background loop, shutdown and GOODBYE all save,
@@ -542,7 +542,7 @@ public sealed partial class TvService : BackgroundService
 
         _ = Task.Run(async () =>
         {
-            // Leave GOODBYE on screen for a moment before the lights go out.
+            // Leave GOODBYE on screen for a moment before the box powers off.
             await Task.Delay(GoodbyeDelay);
             try
             {

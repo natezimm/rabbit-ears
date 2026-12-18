@@ -1,10 +1,10 @@
 # Replace the generated demo clips with real videos
 
-Public-demo footage must have been produced in **1980–1999 (inclusive)**, with a clear
+Public-demo footage must have been produced from 1980 through 1999, with a clear
 picture and audible original sound. Check the underlying footage date rather
 than its upload or restoration date. See [source criteria](../docs/media-rights.md).
 
-The public demo already runs through nginx on host port **8620**, forwarding
+The public demo already runs through nginx on host port 8620, forwarding
 to container port 8080. The optional media mount does not change that routing.
 
 For the curated candidate acquisition and release commands, see
@@ -25,10 +25,10 @@ The example manifest is a template, not a cleared selection of shows.
    source page URL, creator credit, license and supporting rights evidence.
    `channel` is the show folder and `title` is the output file's name without
    an extension. Names can contain spaces; slashes and hidden names are rejected.
-   For version 2, a human review must explicitly set `approvedForPublicDemo: true`
+   For version 2, a human reviewer must set `approvedForPublicDemo: true`
    with `reviewedBy`, `reviewedAt` (YYYY-MM-DD), and an accurate
-   `modifications` notice. The checked-in example is intentionally unapproved.
-   Supply `year` (1980–1999, based on underlying footage). Optional public
+   `modifications` notice. The checked-in example is unapproved.
+   Supply `year` (1980-1999, based on underlying footage). Optional public
    attribution fields include `licenseUrl` and `attribution`. Keep private rights evidence and decisions outside Git.
 3. From the repository, validate and then prepare:
 
@@ -37,14 +37,14 @@ The example manifest is a template, not a cleared selection of shows.
    python3 scripts/prepare-demo-media.py /path/to/media-manifest.json /path/to/prepared-demo
    ```
 
-**Publishing gate:** New public releases must use a **version 2** manifest.
-Version 2 refuses all unapproved entries instead of silently skipping them;
-an evidence string is not automatic permission. Version 1 manifests remain usable locally for migration, but do **not**
+**Publishing gate:** New public releases must use a version 2 manifest.
+Version 2 refuses all unapproved entries instead of skipping them;
+an evidence string is not automatic permission. Version 1 manifests remain usable locally for migration, but do not
 provide an approval check. The public Compose media override requires version 2:
 legacy prepared libraries must be reviewed and rebuilt before that mount is used. See [media rights review](../docs/media-rights.md).
 
 The tool never downloads media. It supports optional `clipStartSeconds` and
-`clipDurationSeconds` for precise excerpts and `framing: "preserve"` (default)
+`clipDurationSeconds` for exact excerpts and `framing: "preserve"` (default)
 or `"letterbox-4:3"`. Clip ranges must fit the source duration; a zero
 start is permitted, but durations must be positive. The full geometry/QA rules
 are documented in [media-preparation.md](../docs/media-preparation.md).
@@ -67,7 +67,7 @@ preparation is in progress. Keep the private manifest as your rights record.
 
 ## Deploy a prepared library
 
-Copy the complete prepared directory, including `.demo-media.json`, to a NEW
+Copy the complete prepared directory, including `.demo-media.json`, to a new
 directory on the VM, for example `/srv/rabbitears-demo/releases/library-01`.
 Make directories traversable and videos/metadata readable by the container's
 non-root user. Do not copy your private original media collection.
@@ -90,8 +90,8 @@ curl -fsS http://127.0.0.1:8620/api/library
 curl -fsS http://127.0.0.1:8620/api/demo/credits
 ```
 
-Use **both compose files for future updates**. The bind mount replaces the
-generated library read-only. In version 2, only explicitly approved files listed
+Use both compose files for future updates. The bind mount replaces the
+generated library read-only. In version 2, only approved files listed
 in prepared metadata are discoverable or streamable; unexpected files are excluded. The server scans it at startup; no public rescan
 or admin write endpoint is enabled. To change the library, prepare/copy a new
 release directory, change the `.env` path, and recreate the container. Keep the
