@@ -7,7 +7,7 @@ export interface LinkWords {
   /** A short label in capitals, sized for the remote's readout and the TV's display. */
   title: string;
   detail: string;
-  /** True when a button to try again now would actually start an attempt. */
+  /** True when a button to try again now would start an attempt. */
   canRetry: boolean;
 }
 

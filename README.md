@@ -16,12 +16,12 @@ remote. It plays clips cleared for a public site, since real shows cannot be.
 ## What it does
 
 - Each folder of shows or movies is a **channel**. Flip to one and something is
-  already playing; when it ends the next one rolls on an endless shuffle.
+  already playing; when it ends, the next one plays from an endless shuffle.
 - Channels keep **broadcasting while you watch another** (`Live`), or pick up
   where you left them (`Resume`), or start fresh each time (`Random`).
-- The picture is bent like a tube TV (bulged glass, rounded corners,
-  scanlines), with a chunky green `CH 03` banner and a bars-and-dots volume
-  display.
+- The picture is bent like a tube TV, with bulged glass, rounded corners and
+  scanlines. A chunky green `CH 03` banner and a bars-and-dots volume
+  display sit on top.
 - An IR remote (through a Flirc receiver) and a phone remote drive the same TV
   and can never disagree. No menus, no apps, no accounts.
 - On the box, mpv plays the original files in any common format; the browser
@@ -47,11 +47,11 @@ remote. It plays clips cleared for a public site, since real shows cannot be.
 - **No dead frames.** Two `<video>` elements swap so the next episode is loaded
   and seeked before the cut ([`tube.ts`](web/src/app/tv/tube.ts)).
 - **A public demo without accounts.** Per-visitor rooms, a shared UTC broadcast
-  clock, idle cleanup and per-address rate limits, deliberately not
+  clock, idle cleanup and per-address rate limits. None of it is
   authentication ([ADR 0004](docs/adr/0004-demo-rooms-are-not-authentication.md)).
 - **Contracts checked by tests.** `ModelSyncTests` fails when the TypeScript
   models drift from the C# records the server sends.
-- **Health and telemetry that stay home.** `/health` tells "showing colour bars"
+- **Health checks, and telemetry only on request.** `/health` tells "showing colour bars"
   from "down", and OpenTelemetry metrics and traces go out only when an endpoint
   is set ([observability](docs/observability.md)).
 
@@ -180,8 +180,6 @@ docs/                  architecture, ADRs, guides; docs/archive/ for finished pl
   numbering, eligibility and per-channel tune-in modes are already editable at
   `/admin` ([channel administration](docs/channel-administration.md)).
 - HDMI-CEC, so the TV's own remote can drive it.
-- A first install on the real mini PC. The install scripts have been rehearsed
-  on a laptop; expect to adjust them on first contact with the hardware.
 
 ## License
 

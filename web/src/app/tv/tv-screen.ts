@@ -24,7 +24,7 @@ import { Tube } from './tube';
 const VOLUME_SEGMENTS = 25;
 const POWER_OFF_SECONDS = 0.45;
 const POWER_ON_SECONDS = 0.6;
-/** How long a page may wait for its first picture before the set admits there is no signal. */
+/** How long a page may wait for its first picture before the set shows that there is no signal. */
 const NO_SIGNAL_MS = 2000;
 
 /**
@@ -104,7 +104,7 @@ export class TvScreen {
   private readonly webgl = signal(true);
   /**
    * False when the tube effect is switched off or WebGL is unavailable. The
-   * plain video is shown instead, which asks almost nothing of the graphics chip.
+   * plain video is shown instead, which needs almost no work from the graphics chip.
    */
   protected readonly curved = computed(() => this.webgl() && this.picture().crt.enabled);
   protected readonly liveDeck = signal(-1);
@@ -146,7 +146,7 @@ export class TvScreen {
             const playing = this.link.state()?.playing;
             if (playing?.token === token && playing.episodeId.startsWith('tape-'))
               this.tapes.error.set(
-                `Cannot play “${playing.title}”. Try MP4 with H.264 video and AAC audio, or eject these tapes.`,
+                `Cannot play "${playing.title}". Try MP4 with H.264 video and AAC audio, or eject these tapes.`,
               );
             this.link.episodeFailed(token);
           },

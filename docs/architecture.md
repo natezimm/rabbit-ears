@@ -110,7 +110,7 @@ flowchart LR
   class Mpv external
 ```
 
-## Signature flow: a button press becomes a picture
+## How a button press becomes a picture
 
 This is the path every remote button takes, and the reason the TV and the
 phone can never disagree. Play tokens make late reports harmless.
@@ -237,7 +237,7 @@ flowchart LR
   class Box server
 ```
 
-Both releases are deliberate, manual steps. The demo is released by an operator
+Both releases are manual steps. The demo is released by an operator
 following [the release checklist](../demo/release-checklist.md), which keeps a
 rollback point; the box is updated from a laptop with `scripts/deploy.sh`.
 
@@ -260,36 +260,40 @@ lay out the green display on the same 4:3 frame and are kept in step the same
 way.
 
 
-## Public-demo resource boundaries
+## Public-demo resource limits
 
-Local tape preflight reads metadata sequentially with cancellation; only IDs and
-names cross SignalR. `LoadTapes` returns acceptance, allowing `TapeDeck` to keep
-previous URLs until replacement succeeds. `tape-policy.ts` holds browser limits;
-a backend contract test checks file/channel limits against `Tapes`.
+The browser checks a visitor's tapes before loading them. It reads their
+metadata one file at a time and can cancel. Only ids and names cross SignalR.
+`LoadTapes` reports whether the server accepted the tapes, so `TapeDeck` keeps
+the previous blob URLs until the new set is in. `tape-policy.ts` holds the
+browser's limits, and a backend contract test checks its file and channel
+limits against `Tapes`.
 
 `TvService.Join` admits demo rooms and connections under its existing lock.
-Room creation has a bounded expiring address budget, and replacement has a room
-budget. Direct `/media` requests have independent concurrency limits and a
-shared read pacer (`DemoMediaBudget`), preserving standard single-range seeking.
-The global HTTP/hub budget, bounded address partitions, and container caps limit
-other work. See [operator limits and rollout checks](../demo/protection.md).
+Each address may create only a limited number of rooms, and that allowance
+expires. Replacing rooms has its own budget. Direct `/media` requests have
+their own concurrency limits and a shared read pacer (`DemoMediaBudget`), and
+single-range seeking still works. The global HTTP and hub budget, the bounded
+address partitions and the container's resource caps limit everything else.
+See [operator limits and rollout checks](../demo/protection.md).
 
 ## Desktop session
 
-On macOS, `RabbitEars.Desktop` owns the API and mpv child processes, starting the
-API before the player and shutting down both when the window closes. It resolves
+On macOS, `RabbitEars.Desktop` owns the API and mpv child processes. It starts the
+API before the player and shuts down both when the window closes. It resolves
 user profile settings, locks the state directory, checks the port, and supplies a
 private Unix socket to both children. State and bounded logs live outside the
-package. The existing `MpvPlayer` still drives the screen; `Television` and the
-remote protocol are unchanged. LAN access is explicit. See [Mac setup](mac-setup.md)
+package. `MpvPlayer` drives the screen as on the box; `Television` and the
+remote protocol are unchanged. LAN access is off until the user turns it on. See [Mac setup](mac-setup.md)
 and [ADR 0005](adr/0005-desktop-launcher-owns-the-session.md).
 
 ### Windows desktop
 
-The shared launcher selects per-user Windows paths and passes a local named pipe
-identifier instead of normalizing it as a filesystem path. `MpvConnection` uses
-one JSON framing/request/event implementation over either a Unix stream or an
-asynchronous Windows named-pipe stream. Windows API processes opt into
-`DesktopParentLifetime`: shutdown or EOF on their redirected stdin requests host
-shutdown and the existing state save. No network shutdown endpoint is added.
-See [Windows setup](windows-setup.md) for packaging and Parallels validation.
+The shared launcher picks per-user Windows paths and passes a local named pipe
+name to the API, without treating it as a file path. `MpvConnection` has one
+implementation of the JSON framing, requests and events, and runs it over
+either a Unix stream or an asynchronous Windows named-pipe stream. Windows API
+processes opt into `DesktopParentLifetime`: a shutdown command or EOF on their
+redirected stdin shuts the host down and saves state as usual. There is no
+shutdown endpoint on the network. See [Windows setup](windows-setup.md) for
+packaging and testing in Parallels.

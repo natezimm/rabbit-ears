@@ -18,6 +18,6 @@ The .NET and npm packages this project depends on retain their own licenses.
 The Docker image and repository ship no third-party TV footage. If a separately
 mounted, rights-reviewed library is enabled, its per-clip source links, license
 basis and edit disclosures are shown in the live demo's **Media credits** section
-and at `GET /api/demo/credits`. The MIT software license does **not** grant
+and at `GET /api/demo/credits`. The MIT software license does not grant
 rights to externally mounted footage or its soundtracks. See
 [Media rights review](docs/media-rights.md).

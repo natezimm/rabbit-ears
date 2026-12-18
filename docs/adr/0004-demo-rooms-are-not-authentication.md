@@ -24,7 +24,7 @@ At home the room id is ignored.
 
 ## Consequences
 
-- Visitors are isolated in practice, and the home build keeps zero auth code.
+- Visitors cannot change each other's TVs without the room id, and the home build has no auth code.
 - A room id is a capability anyone holding it can use, which is fine for a
   toy TV and is why it must never guard anything that matters. Demo mode must
   not grow into authentication; if something ever needs protecting, that is a

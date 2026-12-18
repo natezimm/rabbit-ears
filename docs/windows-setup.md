@@ -24,7 +24,7 @@ git pull --ff-only
 ```
 
 The build includes the .NET runtime and Angular assets. A downloaded CI package
-needs only mpv and ffprobe; no SDK or Node installation. Extract the entire ZIP,
+needs only mpv and ffprobe, with no SDK or Node. Extract the entire ZIP,
 then run `Rabbit-Ears.ps1` from its `win-x64` directory. If local script policy
 blocks it, run the executable directly instead of changing system policy:
 
@@ -47,9 +47,9 @@ Ctrl+C in the launcher's terminal also stops the session. Standby never shuts do
 Windows. Quit the TV normally before closing its terminal to allow state to save.
 
 State, channel metadata and bounded logs live in `%LOCALAPPDATA%/RabbitEars`.
-Copy `desktop.example.json` there as `desktop.json` to persist launch preferences.
+Copy `desktop.example.json` there as `desktop.json` to save launch preferences.
 JSON keys are `media`, `state`, `port`, `lan`, `mpv`, `ffprobe`. For Windows JSON
-paths use forward slashes or escape backslashes, e.g. `C:/Media/TV shows`.
+paths use forward slashes or escape backslashes, for example `C:/Media/TV shows`.
 Relative paths resolve against the profile file's folder; `~/` expands to your home.
 
 ```powershell
@@ -72,14 +72,13 @@ launcher does not modify firewall rules. Do not forward this port on your router
 
 On an Apple silicon Mac, use Windows 11 ARM in Parallels and build/download
 `win-arm64`. The API and launcher are ARM64; external x64 mpv/ffprobe builds may run
-under Windows emulation. Record which dependency architectures you used. An ARM
-package build is not proof of native ARM playback compatibility.
+under Windows emulation. Record which dependency architectures you used. A package that builds for ARM
+has not been shown to play video on ARM hardware.
 
 Shared VM networking may allow local playback without making the VM reachable from
 your phone. Test playback inside Windows first, then configure VM networking for
 home-LAN access if needed. A Parallels test does not certify physical x64 GPU, HDMI
-sound or Flirc hardware. Start the trial once the Windows CI package is ready.
-
+sound or Flirc hardware. 
 ## Diagnostics and acceptance
 
 Logs are in `%LOCALAPPDATA%/RabbitEars/logs`. Missing libraries/executables, duplicate
@@ -89,7 +88,7 @@ Windows IPC uses a random local `\\.\pipe\rabbitears-...` name. The client disab
 impersonation and relies on the server's access controls; [mpv 0.41.0](https://github.com/mpv-player/mpv/blob/v0.41.0/input/ipc-win.c)
 restricts access to the owning user and rejects remote clients. mpv sets the pipe owner
 to the user SID; .NET compares it to the client token owner, which may be the
-Administrators group when elevated. The client therefore does not use that
+Administrators group when elevated. So the client skips that
 owner-SID equality check. Run both as the same
 unelevated user. Do not replace the endpoint with a remote pipe or grant broad pipe
 permissions. A private stdin shutdown message lets normal quit and launcher EOF
@@ -97,10 +96,10 @@ save API state without exposing a network shutdown endpoint.
 
 CI uses mpv 0.41.0 and records exact mpv/FFmpeg/.NET versions. Native x64 checks cover
 pipe request/reply/events, disconnect/cancellation, real headless video playback,
-duplicate/port rejection, volume persistence, crash cleanup and graceful API exit.
+duplicate/port rejection, volume persistence, crash cleanup and a clean API exit.
 ARM64 artifacts are provided for manual testing. Linux/Mac checks remain enabled.
 
-On the actual Windows VM, record Windows version, CPU architecture, build.json,
+On the Windows VM, record Windows version, CPU architecture, build.json,
 `mpv --version` and `ffprobe -version`. Check:
 
 - MP4/MKV with sound, CRT effects, OSD/font, resizing/full screen, keyboard controls.

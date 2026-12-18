@@ -88,7 +88,7 @@ app.MapGet("/api/player", () => new PlayerInfo(
     options.UsesMpv ? PlayerOptions.Mpv : PlayerOptions.Browser,
     options.Player.MpvSocket));
 app.MapGet("/api/library", (TvService tv) => tv.Report());
-// A rescan reads the whole media folder; on a public demo that is nobody's button to press.
+// A rescan reads the whole media folder, so the public demo does not let visitors start one.
 app.MapPost("/api/rescan", async (TvService tv) =>
 {
     if (options.Demo.Enabled) return Results.NotFound();

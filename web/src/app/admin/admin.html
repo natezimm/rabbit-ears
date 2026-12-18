@@ -3,7 +3,7 @@
     <a routerLink="/remote">← Remote</a>
     <p class="eyebrow">RABBIT EARS / AT HOME</p>
     <h1>Your channel lineup</h1>
-    <p>Make room for your favorites. Changes apply to the TV as soon as you save.</p>
+    <p>Rename, renumber and hide channels. Changes apply to the TV as soon as you save.</p>
   </header>
   @if (error()) {
     <p class="error" role="alert">{{ error() }}</p>
@@ -61,9 +61,9 @@
           <label
             >When tuning in<select [(ngModel)]="channel.settings.tuneIn" (ngModelChange)="edited()">
               <option [ngValue]="null">Default</option>
-              <option value="Live">Live — keeps running</option>
-              <option value="Resume">Resume — where you left off</option>
-              <option value="Random">Random — fresh episode</option>
+              <option value="Live">Live: keeps running</option>
+              <option value="Resume">Resume: where you left off</option>
+              <option value="Random">Random: fresh episode</option>
             </select></label
           >
           <label class="check"

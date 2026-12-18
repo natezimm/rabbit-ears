@@ -1,7 +1,7 @@
-# Ship the 1980–1999 demo lineup in one PR
+# Ship the 1980-1999 demo lineup in one PR
 
 Status: acquisition tooling, tests and runbook implemented. On October 28, 2026,
-the owner authorized the three 03:00–07:00 excerpts for the personal portfolio
+the owner authorized the three 03:00-07:00 excerpts for the personal portfolio
 demo based on the archive labels, accepting the documented rights uncertainty.
 `demo/period-manifest.json` records that release decision; the example stays
 unapproved. No agency clearance or complete watch/listen is claimed. See
@@ -23,7 +23,7 @@ not effects of merging GitHub code.
 
 Visitors immediately receive real period color programming with original sound,
 served locally by Rabbit Ears. Returning to a station joins its ongoing server
-broadcast. Use original 1980–1999 footage, native framing and measured durations.
+broadcast. Use original 1980-1999 footage, native framing and measured durations.
 No modern Blender films, AI substitutes or removed silent NASA clips.
 
 PR #36 already provides synchronized server broadcasts and approved version 2
@@ -89,8 +89,8 @@ Check credits, production/underlying footage dates, soundtrack, color, quality,
 and the public-domain basis for the exact edition and any partner contributions.
 Archive labels are evidence to examine, not an automatic approval decision.
 
-Produce 30–60-second previews with original sound for Nathan to judge the fit.
-Then choose coherent multi-minute segments (target 3–8 minutes where practical)
+Produce 30-60-second previews with original sound for Nathan to judge the fit.
+Then choose coherent multi-minute segments (target 3-8 minutes where practical)
 so final stations do not repeat a tiny preview endlessly. Preserve 4:3 framing;
 skip old historical inserts, blank leaders and silent sections. Avoid adding
 heavy analog processing on top of the existing CRT shader.

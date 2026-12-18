@@ -19,7 +19,7 @@ export interface TapeSummary {
 
 /**
  * The demo's VCR: a visitor's own videos, played straight from their disk.
- * Each file gets a blob URL that only this tab can open; the box hears an id
+ * Each file gets a blob URL that only this tab can open; the box receives an id
  * and a name for each, so it can put them on channels and keep the remote in
  * step, but never sees the video.
  */
@@ -258,7 +258,7 @@ async function probeVideo(video: HTMLVideoElement, file: File, cancel: AbortSign
             reject(error);
           }
         };
-        video.onerror = () => reject(new Error(`Cannot read “${file.name}”. Try MP4 with H.264 video and AAC audio.`));
+        video.onerror = () => reject(new Error(`Cannot read "${file.name}". Try MP4 with H.264 video and AAC audio.`));
         video.src = url;
         video.load();
       },

@@ -106,7 +106,7 @@ public static class ClientRateLimit
     }
 
     // A fixed number of partitions bounds memory even when addresses churn. Hash
-    // collisions share an allowance; this deliberately favors a bounded host.
+    // collisions share an allowance, which is the price of a bounded host.
     private static string BucketKey(IPAddress? address) =>
         ((uint)StringComparer.Ordinal.GetHashCode(ClientKey(address)) % 1024).ToString(CultureInfo.InvariantCulture);
 

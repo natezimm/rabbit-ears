@@ -112,7 +112,7 @@ void main() {
     else if (uMode == 1) col = snow(src);
     else if (uMode == 2) col = glitch(src);
     else if (uMode == 3) col = bars(src);
-    // The collapsing line burns bright, whatever was on.
+    // The collapsing line is drawn at full brightness, whatever was on.
     col = mix(col, vec3(1.0), (1.0 - tall) * 0.85);
   }
 

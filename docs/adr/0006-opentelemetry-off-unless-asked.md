@@ -1,12 +1,12 @@
-# 0006. OpenTelemetry is off unless an endpoint is set
+# 6. OpenTelemetry is off unless an endpoint is set
 
-**Status:** accepted
+Status: accepted
 
 ## Context
 
-The box lives on a home network and must never phone home on its own. The public demo runs on a small shared
+The box lives on a home network and must never send data out on its own. The public demo runs on a small shared
 VM, where it is useful to see how many televisions are on, how many visitors are connected and what the
-protections turn away. `/api/health` only said the process was up.
+protections turn away. Before this, `/api/health` said only that the process was up.
 
 ## Decision
 

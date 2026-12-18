@@ -72,7 +72,7 @@ export class TvLink {
     this.hub.onclose(() => {
       this.status.set('reconnecting');
       // Pause before the next attempt: a demo that is full closes the link as
-      // soon as it opens, and coming straight back would only hammer it.
+      // soon as it opens, and coming straight back would only add load.
       void this.wait().then(() => this.connect());
     });
     void this.connect();

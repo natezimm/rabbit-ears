@@ -30,4 +30,4 @@ reconnect.
 - The whole display can be rebuilt from any one snapshot, so a reconnecting
   client never misses or repeats a flash.
 - Every screen implementation (`tube.ts`, `MpvScreen.cs`) has to echo tokens
-  faithfully; tests cover stale tokens in `TelevisionTests.cs`.
+  unchanged; tests cover stale tokens in `TelevisionTests.cs`.

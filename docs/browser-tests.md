@@ -40,15 +40,15 @@ After building, `npx playwright test` runs only the tests. Use
 Each scenario runs at both screen widths:
 
 - Rename, assign a channel number, change a tune-in mode, and verify persistence
-  after restarting the actual server.
+  after restarting the server.
 - Update a connected phone remote's lineup through SignalR without reloading.
 - Exclude seasons/episodes, remove all eligible episodes, and restore a channel.
 - Hide/restore the full lineup without deleting media.
-- Keep edits after a real stale-version conflict in another tab; discard/reload
-  explicitly to recover the saved lineup.
-- Show server validation errors and successfully save a corrected lineup.
+- Keep edits after a real stale-version conflict in another tab; discard or reload
+  to recover the saved lineup.
+- Show server validation errors and save a corrected lineup.
 - Preserve a draft after a simulated network failure, then retry against the
-  actual API. This is the only scenario that intercepts a management request.
+  real API. This is the only scenario that intercepts a management request.
 - Block rescanning while edits are pending, then discover newly added media.
 - Keep long channel and episode names within the editor/remote viewport.
 - Show the public-demo unavailable state, omit the management link from its
@@ -75,6 +75,6 @@ days with the HTML report, captured layout screenshots, and (on failure)
 screenshots, video, trace and application log attachments. Open the HTML report
 or run `npx playwright show-trace <path/to/trace.zip>` to inspect a failure.
 
-This catches behavioral regressions and horizontal overflow. It does not claim
-Safari/Firefox coverage, pixel-perfect screenshot comparisons, all media codecs,
-or testing the actual IR remote and mini PC hardware.
+This catches behavioral regressions and horizontal overflow. It does not cover
+Safari or Firefox, pixel-perfect screenshot comparisons, all media codecs, or
+the IR remote and mini PC hardware.

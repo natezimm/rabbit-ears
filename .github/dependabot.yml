@@ -1,5 +1,5 @@
 # Dependency updates once a month, one grouped pull request per ecosystem, so they do not
-# eat into the monthly Actions minutes. Security updates are grouped the same way.
+# use up the monthly Actions minutes. Security updates are grouped the same way.
 version: 2
 updates:
   - package-ecosystem: github-actions

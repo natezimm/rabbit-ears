@@ -9,7 +9,7 @@ namespace RabbitEars.Api;
 /// The box's own screen when mpv draws it: what the TV page does in the
 /// browser, done by driving mpv. It follows snapshots (play this episode from
 /// here, volume, standby, the green display) and turns what mpv reports, and
-/// the remote keys mpv hears, back into presses on the <see cref="TvService"/>.
+/// the remote keys mpv receives, back into presses on the <see cref="TvService"/>.
 /// </summary>
 /// <remarks>
 /// One caller at a time: <see cref="MpvPlayer"/> feeds it from a single loop.

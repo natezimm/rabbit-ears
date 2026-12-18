@@ -1,7 +1,7 @@
 # Using the box
 
 How to drive Rabbit Ears day to day: the remote, how folders become channels,
-and the settings worth knowing. To set a box up from scratch, see
+and the main settings. To set a box up from scratch, see
 [box setup](box-setup.md).
 
 ## The remote
@@ -15,7 +15,7 @@ Program the Flirc with its **Full Keyboard** profile:
 | Right / Left | Volume up / down | One step per press; held buttons do not repeat |
 | `m` | Mute | Mute |
 | `p` | Power | Standby (the picture collapses to a line, like a tube switching off) |
-| `0`–`9` | Number keys | Tune straight to a channel; Enter/OK skips the short wait |
+| `0` to `9` | Number keys | Tune straight to a channel; Enter/OK skips the short wait |
 | `i` | Info | Flash the channel banner |
 | `l` | Last | Jump back to the previous channel |
 
@@ -24,7 +24,7 @@ Volume-down once more at 0 says `GOODBYE` and shuts the box down cleanly when
 the plug.
 
 The phone remote at `/remote` has the same buttons plus a channel list. It and
-the TV both just draw what the box says is on, so they cannot disagree.
+the TV both draw what the box says is on, so they cannot disagree.
 
 At home, choose **Manage channels** on the remote or open `/admin` to rename,
 number, hide, and filter channels and set each channel's tune-in behavior.
@@ -51,7 +51,7 @@ A folder of movies is a channel like any other: each film takes its turn in the
 shuffle. With the default `Live` setting every channel keeps broadcasting while
 you watch another one, like real TV: flip away for five minutes and the show is
 five minutes further on when you come back, or onto its next episode. `Resume`
-instead picks up exactly where you left it, which some prefer for films.
+instead picks up where you left it, which some prefer for films.
 
 On the box, mpv plays the files as they are: MKV, AVI, MP4, MPEG and the other
 common rip formats, with no converting. The browser TV page (the laptop and the
@@ -71,14 +71,14 @@ with `curl -X POST http://localhost:5080/api/rescan`.
 Everything is in the `Box` section of
 [`src/RabbitEars.Api/appsettings.json`](../src/RabbitEars.Api/appsettings.json).
 On the mini PC, override settings in `/etc/rabbitears/box.env` instead (names
-joined with two underscores) and restart the service. The ones worth knowing:
+joined with two underscores) and restart the service. The main ones:
 
 | Setting | Default | |
 | --- | --- | --- |
-| `Tv.TuneIn` | `Live` | `Live`: channels keep running while you are away, rolling into later episodes. `Resume`: a channel picks up exactly where you left it. `Random`: every flip starts a fresh shuffled episode. |
+| `Tv.TuneIn` | `Live` | `Live`: channels keep running while you are away, rolling into later episodes. `Resume`: a channel picks up where you left it. `Random`: every flip starts a fresh shuffled episode. |
 | `Tv.StartOffsetMin` / `Max` | `6` / `10` | A new episode starts this many seconds in, so it feels already on. |
 | `Picture.Transition` | `none` | Channel-change effect: `none`, `static` (analog snow) or `glitch`. |
-| `Picture.Crt.*` | see the file | `Curvature`, `CornerRadius`, `Vignette`, `ScanlineIntensity`. `Enabled: false` shows the plain video with no shader at all, the lightest option for a weak graphics chip. |
+| `Picture.Crt.*` | see the file | `Curvature`, `CornerRadius`, `Vignette`, `ScanlineIntensity`. `Enabled: false` shows the plain video with no shader, the lightest option for a weak graphics chip. |
 | `Picture.Osd.Color` | `#3DFF6E` | The phosphor green. |
 | `Tv.InitialVolume` / `VolumeStep` | `60` / `5` | |
 | `Ffprobe` | `ffprobe` | Reads each episode's length from its file header so `Live` channels know when to roll to the next episode. Without it, lengths are learned as episodes play. |

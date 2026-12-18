@@ -2,8 +2,8 @@
 
 Rabbit Ears runs as your signed-in user: the launcher starts the API and an mpv
 window, and closing that window stops both. The API owns channels, saved positions
-and volume, just as on the Linux box. No Docker, service installation or sudo is
-needed to run the package. Windows support is separate work.
+and volume, as on the Linux box. No Docker, service installation or sudo is
+needed to run the package. For Windows, see [Windows setup](windows-setup.md).
 
 ## Build and start
 
@@ -22,15 +22,15 @@ bash scripts/publish-mac.sh osx-arm64
 ```
 
 An Intel build uses `osx-x64` in both commands. The CI job builds and tests Apple
-silicon; Intel packaging is available but needs its own manual validation.
+silicon; Intel packages build but need their own manual check.
 The output is self-contained for .NET and the web UI. It still requires mpv and
 ffprobe (provided by ffmpeg). You can move the **whole** `osx-arm64` folder anywhere
 and double-click `Rabbit-Ears.command` in Finder. Keep its `app/` and `launcher/`
 folders beside it. Do not copy only the `.command` file.
 
-This is an unsigned developer package, not a notarized `.app` or DMG. Locally built
-packages are the recommended first test. For a downloaded package macOS may require
-approval through System Settings → Privacy & Security after you attempt to open
+This is an unsigned developer package, not a notarized `.app` or DMG. Test a locally built
+package first. For a downloaded package macOS may require
+approval in the Privacy & Security pane of System Settings after you try to open
 it; approve only a build you trust. Do not disable Gatekeeper. Folder access and
 local-network prompts depend on macOS and the selected media location.
 
@@ -60,14 +60,14 @@ From the built package directory:
 
 `--lan` binds the API to all IPv4 interfaces. Open
 `http://<your Mac's home-network IP>:5080/remote` on a phone on the same network.
-Use System Settings → Network to find that address, and allow incoming connections
+The Network pane of System Settings shows that address. Allow incoming connections
 for the API if macOS prompts. `--local` returns to loopback-only access. This is a
 home-network application with no accounts: do not forward the port on your router
 or expose it to the internet. The hosted demo remains a separate deployment.
 
 ## Settings and saved state
 
-Defaults are deliberately separate from the installed package:
+Defaults are kept separate from the installed package:
 
 | Item | Default |
 | --- | --- |
@@ -80,7 +80,7 @@ Defaults are deliberately separate from the installed package:
 To save launch preferences, copy `desktop.example.json` into the profile directory
 as `desktop.json` and edit it. Accepted JSON keys are `media`, `state`, `port`,
 `lan`, `mpv`, `ffprobe`. Relative paths resolve against the profile file's directory;
-`~/` expands to your home directory. Missing explicitly selected folders are errors.
+`~/` expands to your home directory. A folder you name that does not exist is an error.
 
 Precedence is command-line options, `RABBITEARS_*` environment variables, JSON,
 then defaults. For example `RABBITEARS_MEDIA`, `RABBITEARS_PORT` and
@@ -99,7 +99,7 @@ Quit before replacing the package. Saved state stays outside the release directo
 so replacing the package preserves channels and positions. The launcher locks the
 state directory: two instances cannot share it. A separate profile needs both a
 different state directory and a different port. Do not delete `desktop.lock` to
-work around a running session; the lock is released automatically when it exits.
+work around a running session; the launcher releases the lock when it exits.
 
 ## Troubleshooting and validation
 
@@ -115,7 +115,7 @@ work around a running session; the lock is released automatically when it exits.
   of playback state; the API periodically saves it.
 
 Before marking a Mac release verified, record macOS version, CPU, `mpv --version`
-and `ffprobe -version`, and complete these on an actual Mac:
+and `ffprobe -version`, and complete these on a Mac:
 
 - Fresh launch with an empty library and with MP4/MKV plus audio; paths with spaces
   and Unicode; a corrupt video and a temporarily unavailable external media drive.

@@ -9,12 +9,12 @@ results also have count/depth bounds; the browser's native picker itself is
 outside application control. Oversized selections are rejected as a whole.
 
 Video bytes never reach the server. Size/duration checks protect the visitor's
-device, not the VM. The server independently validates IDs, titles, 5 files,
+device, not the VM. The server checks IDs, titles, 5 files,
 3 channels and the SignalR message-size limit. The existing tapes stay available
-through preflight and server rejection. The two-player renderer still owns
+through preflight and server rejection. The two-player renderer still handles
 seeking and playback; no transcoding is added. VCR channels resume their
 server-tracked position after tuning away, rather than adopting the public
-stations’ UTC broadcast clock. A codec can pass metadata checks
+stations' UTC broadcast clock. A codec can pass metadata checks
 and fail during playback; the VCR shows a conversion/eject suggestion and the
 existing Television failure limit prevents an endless loop.
 
@@ -51,13 +51,13 @@ preserves single byte ranges and HEAD; multiple/oversized range headers get
 of burst and normal network buffering; it is not a packet-level traffic shaper.
 The preparation script targets at most 1,000 kbit/sec video plus 96 kbit/sec
 audio, so 20 Mbit/sec is an initial budget for 10 viewers with seek headroom.
-**Measure the actual mounted clips and staging playback before release.**
+Measure the mounted clips and staging playback before release.
 
 `RabbitEars.Protection` exposes `rabbitears.rejections` via .NET Metrics with
 fixed reason labels. It records no IPs, room IDs, titles or payloads. Existing
 health checks remain lightweight. No public diagnostics endpoint is added.
 
-## Deployment verification (not performed by merging)
+## Deployment verification, which merging does not perform
 
 These are trial budgets. A passing test suite does not establish that a shared
 VM can support the proposed load. Use a separate staging instance/container;
@@ -78,7 +78,7 @@ do not load-test the public site or build alongside another portfolio project.
    working. Observe health latency, CPU, memory, PID count and transmitted bytes
    with `docker stats` and the host's existing tools. Target peak memory under
    200 MB inside the 256 MB cap. Record the measurements; lower concurrency or
-   fix allocations if it fails. Do not silently raise the VM memory budget.
+   fix allocations if it fails. Do not raise the VM memory budget without saying so in the record.
 5. After deployment, inspect the running container: `docker inspect` must show
    Memory=268435456, NanoCpus=500000000, PidsLimit=128 and the configured log
    rotation. Verify Compose still publishes only 127.0.0.1:8620. Keep the

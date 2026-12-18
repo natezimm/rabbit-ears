@@ -20,7 +20,7 @@ public static class AdminEndpoints
             if (!HttpMethods.IsGet(http.Request.Method))
             {
                 // HTML forms and cross-origin scripts cannot set this header without
-                // a CORS preflight. There is deliberately no CORS policy on the box.
+                // a CORS preflight. The box has no CORS policy, so that preflight always fails.
                 if (http.Request.Headers["X-RabbitEars-Admin"] != "1")
                     return Results.StatusCode(StatusCodes.Status403Forbidden);
                 var origin = http.Request.Headers.Origin.ToString();

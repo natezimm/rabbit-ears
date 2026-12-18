@@ -89,7 +89,7 @@ public sealed class ChannelCatalog
             if (edit is null || edit.Folder is null || !known.TryGetValue(edit.Folder, out var channel) || !folders.Add(edit.Folder))
                 throw new ArgumentException("Each channel must name a unique, existing folder. Reload after a rescan.");
             if (string.IsNullOrWhiteSpace(edit.Name) || edit.Name.Trim().Length > 80 || edit.Name.Any(char.IsControl))
-                throw new ArgumentException("Channel names must have 1–80 visible characters.");
+                throw new ArgumentException("Channel names must have 1-80 visible characters.");
             if (edit.Number is { } number && (number is < 1 or > 999 || !numbers.Add(number)))
                 throw new ArgumentException("Custom channel numbers must be unique and between 1 and 999.");
             if (edit.TuneIn is not null and not "Live" and not "Resume" and not "Random")

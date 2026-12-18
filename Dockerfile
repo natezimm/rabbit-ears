@@ -27,7 +27,7 @@ RUN apt-get update \
 COPY scripts/make-dev-media.sh /make-dev-media.sh
 RUN bash /make-dev-media.sh /media
 
-# Ubuntu's chiseled image: just the .NET runtime, no shell or package manager. The API runs with
+# Ubuntu's chiseled image: only the .NET runtime, no shell or package manager. The API runs with
 # invariant globalization, so it needs no ICU either.
 FROM mcr.microsoft.com/dotnet/aspnet:11.0-resolute-chiseled
 WORKDIR /app

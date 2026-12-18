@@ -53,7 +53,7 @@ class PrepareDemoMediaTests(unittest.TestCase):
         for year in (None, 1955, 1979, 2000, 2008, 2012, 2026, True, '1990'):
             with self.subTest(year=year):
                 self.manifest.write_text(json.dumps(dict(version=2, videos=[self.video | {'year': year}])))
-                with self.assertRaisesRegex(ValueError, '1980–1999'):
+                with self.assertRaisesRegex(ValueError, '1980-1999'):
                     prepare.validate(self.manifest, self.output)
         for year in (1980, 1999):
             self.video['year'] = year

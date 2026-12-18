@@ -18,7 +18,7 @@ def main() -> int:
     failed = []
     for name, (lines, branches) in sorted(packages.items()):
         floor = wanted.get(name)
-        mark = "" if floor is None else f"{floor:.0%}" + (" ❌" if lines < floor else " ✅")
+        mark = "" if floor is None else f"{floor:.0%}" + (" below" if lines < floor else " met")
         rows.append(f"| {name} | {lines:.1%} | {branches:.1%} | {mark} |")
         if floor is not None and lines < floor:
             failed.append(f"{name} line coverage {lines:.1%} is below its floor of {floor:.0%}")

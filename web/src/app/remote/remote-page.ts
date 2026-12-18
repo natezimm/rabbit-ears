@@ -17,7 +17,7 @@ export class RemotePage {
   protected readonly canAdmin = signal(false);
 
   constructor() {
-    // Without the answer the link simply stays hidden, which is right for the demo too.
+    // Without the answer the link stays hidden, which is right for the demo too.
     inject(BoxApi)
       .adminEnabled()
       .then(

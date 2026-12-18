@@ -36,7 +36,7 @@ public sealed class TvSettings
     public double StartOffsetMin { get; set; } = 6;
     public double StartOffsetMax { get; set; } = 10;
 
-    /// <summary>Channel the box powers on to the very first time.</summary>
+    /// <summary>Channel the box powers on to the first time.</summary>
     public int StartChannel { get; set; } = 2;
 
     public int InitialVolume { get; set; } = 60;

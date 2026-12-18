@@ -6,9 +6,6 @@ in order; each step says where to do it and what you should see.
 Wherever a command says `YOU@rabbitears.local`, put your own username and the box's
 name. Step 1 prints exactly what to use.
 
-Status: the app has only ever run on the laptop. None of this has been tried
-on the real box yet, so expect a snag or two in steps 2 and 4.
-
 ## 1. Let the laptop reach the box
 
 **On the box** (keyboard and mouse plugged in, logged in to the desktop).

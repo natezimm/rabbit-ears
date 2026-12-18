@@ -4,7 +4,7 @@ namespace RabbitEars.Tests;
 
 public sealed class BroadcastTests
 {
-    // Deliberately reversed: the schedule must not depend on disk enumeration.
+    // Listed in reverse order: the schedule must not depend on disk enumeration.
     private static readonly ChannelDefinition[] Channels =
     [
         new(2, "Animation", [new("b", "Second"), new("a", "First")]),

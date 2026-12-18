@@ -1,6 +1,6 @@
 # Acquire and release the period lineup
 
-The tape slot is already implemented. These hosted stations use the existing
+These hosted stations use the existing
 server broadcast clock and `/media` endpoints; they do not use the VCR's local
 blob URLs. No archive network access is needed by viewers or CI.
 
@@ -27,7 +27,7 @@ to bypass a mismatch. Interrupted finalization may leave an unpinned file; use a
 fresh directory, retaining the old directory for diagnosis.
 
 The release contains Robot Reality (1990), Awesome Power (1988), and Of Ice and
-Fire (1992), using 03:00–07:00 from each recording. On October 28 the project owner
+Fire (1992), using 03:00-07:00 from each recording. On October 28 the project owner
 approved proceeding based on the archive public-domain labels while accepting
 the documented third-party rights uncertainty. This is owner release approval,
 not agency clearance; see [the decision and findings](../docs/period-media-review.md).
@@ -56,7 +56,7 @@ PY
 ```
 
 Watch and listen to these, then inspect the credits and complete proposed final
-segments. Select coherent 3–8-minute segments where suitable. Exclude silent or
+segments. Select coherent 3-8-minute segments where suitable. Exclude silent or
 historical black-and-white sections and establish the underlying footage date.
 Review the exact edition and soundtrack reuse basis; preserve evidence privately.
 Use fewer channels or reviewed alternates if a candidate fails.
