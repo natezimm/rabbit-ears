@@ -70,9 +70,10 @@ retries; state changes are awaited through visible UI or real responses.
 ## CI artifacts
 
 The `web` job installs Chromium and its system dependencies and runs the full
-suite on pull requests and main. It uploads `browser-test-results` for seven
-days with the HTML report, captured layout screenshots, and (on failure)
-screenshots, video, trace and application log attachments. Open the HTML report
+suite on pull requests and main. When a test fails it uploads
+`browser-test-results`, kept for three days, with the HTML report, captured
+layout screenshots, and the failure's screenshots, video, trace and application
+log attachments. Open the HTML report
 or run `npx playwright show-trace <path/to/trace.zip>` to inspect a failure.
 
 This catches behavioral regressions and horizontal overflow. It does not cover
