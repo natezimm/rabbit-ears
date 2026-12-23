@@ -67,14 +67,14 @@ jobs:
         run: npx playwright install-deps chromium
       - run: npm run test:browser
       - name: Browser report, screenshots, traces and application logs
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: browser-test-results
           path: |
             web/playwright-report/
             web/test-results/
-          retention-days: 7
+          retention-days: 3
 
   media-preparation:
     runs-on: ubuntu-26.04
