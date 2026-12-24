@@ -2,9 +2,10 @@ name: Desktop packages
 
 # Packages the Mac and Windows launchers and smoke tests them with real mpv and ffprobe. Hosted
 # macOS runners are sometimes unavailable for long stretches, so these jobs stay off ordinary pull
-# requests: they run after each merge, weekly, on demand, and on pull requests that change the
-# launcher, the packaging or the mpv driver. The packages themselves are about 250 MB a run and count
-# against the account's Actions storage, so only a run started by hand keeps them, for a day.
+# requests: they run weekly, on demand, and on pull requests that change the launcher, the packaging
+# or the mpv driver. After a merge only the Windows job runs. The packages themselves are about
+# 250 MB a run and count against the account's Actions storage, so only a run started by hand keeps
+# them, for a day.
 on:
   push:
     branches: [main]
@@ -33,6 +34,8 @@ concurrency:
 
 jobs:
   mac-desktop:
+    # Merges often failed only because no macOS runner was free, so they skip this job.
+    if: github.event_name != 'push'
     runs-on: macos-26
     timeout-minutes: 25
     steps:

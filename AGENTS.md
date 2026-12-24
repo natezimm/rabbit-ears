@@ -76,8 +76,8 @@ dotnet test --filter "FullyQualifiedName~ShuffleDeckTests"                      
 - CI's backend job fails when line coverage of `RabbitEars.Core` or `RabbitEars.Api` falls under its floor
   (`scripts/coverage-floor.py`, table in the job summary). `mutation.yml` runs Stryker.NET over Core on
   pull requests that change Core or its tests, every Sunday and on demand; it reports and never fails a build.
-  `desktop.yml` builds and smoke tests the Mac and Windows packages after each merge, weekly, and on pull
-  requests that touch the launcher, packaging or mpv driver; it is kept off other pull requests because
+  `desktop.yml` builds and smoke tests the Mac and Windows packages after each merge (Windows only), weekly,
+  and on pull requests that touch the launcher, packaging or mpv driver; it is kept off other pull requests because
   hosted macOS runners are sometimes unavailable. It keeps the packages only when run by hand, for a day,
   because they are about 250 MB a run and count against the account's Actions storage.
 - The web app is linted (angular-eslint, stylelint) and formatted (Prettier); CI fails on either.
