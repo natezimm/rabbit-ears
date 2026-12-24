@@ -138,9 +138,9 @@ Every pull request and every push to `main` runs four CI jobs
   and byte-range media serving.
 
 [desktop.yml](.github/workflows/desktop.yml) packages the Mac and Windows
-launchers and smoke tests them with real mpv and ffprobe after each merge, weekly,
-and on pull requests that change the launcher, packaging or mpv driver. To
-download the packages, run it by hand from the Actions tab; they are kept for a day.
+launchers and smoke tests them with real mpv and ffprobe after each merge
+(Windows only), weekly, and on pull requests that change the launcher, packaging
+or mpv driver. To download the packages, run it by hand from the Actions tab; they are kept for a day.
 [security.yml](.github/workflows/security.yml) runs CodeQL, dependency checks
 and an image scan, and [mutation.yml](.github/workflows/mutation.yml) runs
 Stryker.NET over Core on pull requests that change it and weekly.
