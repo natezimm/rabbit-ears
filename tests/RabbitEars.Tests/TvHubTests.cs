@@ -214,6 +214,47 @@ public sealed class TvHubTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.Conflict, (await AdminWrite(http, HttpMethod.Put, "/api/admin/channels", edit)).StatusCode);
     }
 
+    [Theory]
+    [InlineData("http://localhost", true)]
+    [InlineData("https://localhost", true)] // Behind a proxy that adds HTTPS.
+    [InlineData(null, true)] // Not a browser: curl, or a script.
+    [InlineData("https://untrusted.example", false)]
+    [InlineData("http://localhost:9123", false)]
+    [InlineData("null", false)] // A sandboxed frame or a local file.
+    public async Task At_home_only_the_boxs_own_pages_can_open_the_remote_control_socket(string? origin, bool allowed)
+    {
+        var client = _box.Server.CreateWebSocketClient();
+        client.ConfigureRequest = request =>
+        {
+            if (origin is not null) request.Headers.Origin = origin;
+        };
+        Task<System.Net.WebSockets.WebSocket> Connect() =>
+            client.ConnectAsync(new Uri(_box.Server.BaseAddress, "hub/tv"), CancellationToken.None);
+
+        if (allowed)
+        {
+            using var socket = await Connect();
+            Assert.Equal(System.Net.WebSockets.WebSocketState.Open, socket.State);
+        }
+        else
+        {
+            var refused = await Assert.ThrowsAsync<InvalidOperationException>(Connect);
+            Assert.Contains("403", refused.Message);
+        }
+    }
+
+    [Theory]
+    [InlineData("/hub/tv/negotiate?negotiateVersion=1")]
+    [InlineData("/api/rescan")]
+    public async Task At_home_another_website_cannot_post_to_the_box(string path)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Post, path);
+        request.Headers.Add("Origin", "https://untrusted.example");
+
+        Assert.Equal(HttpStatusCode.Forbidden, (await _box.CreateClient().SendAsync(request)).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await _box.CreateClient().PostAsync(path, null)).StatusCode);
+    }
+
     [Fact]
     public async Task Admin_edit_broadcasts_to_connected_remotes_and_can_disable_every_channel()
     {
