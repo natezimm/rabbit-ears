@@ -22,7 +22,9 @@ the TV page and a phone remote. It runs on a Linux mini PC in kiosk mode.
 1. Write a test that fails on the current code, run it, and show the failure. For docs-only work, done_when is the check that covers the files (`python3 scripts/check_agent_rules.py`).
 2. Make the change.
 3. Run the full suite: `dotnet test`, then `(cd web && npm run lint && npm run test:browser)` when the change reaches the web app.
-4. Report every check you ran and its result. For anything still failing, give the expected result, the actual result and the output, and name any check you did not run.
+4. When the change affects what the app does, run the `verify` skill (`.claude/skills/verify/SKILL.md`), which drives the running TV and remote.
+5. Run `/code-review` on the diff and fix or answer its findings before marking a pull request ready.
+6. Report every check you ran and its result. For anything still failing, give the expected result, the actual result and the output, and name any check you did not run.
 
 Stop after three attempts at the same failure, or as soon as an attempt gives the same result as the one before, and report what you tried instead of trying again. Never edit, skip or loosen the test that grades a fix to make it pass; if that test is wrong, stop and say why. "Should pass now" is not done: done_when passing in this session is.
 
@@ -30,6 +32,7 @@ Stop after three attempts at the same failure, or as soon as an attempt gives th
 
 - Commands: [Commands](#commands) below.
 - Design: [docs/architecture.md](docs/architecture.md) (diagrams), [docs/adr/](docs/adr/) (why), and [Architecture](#architecture) below.
+- Principles: [docs/product.md](docs/product.md) (who it is for, what it will not do), [docs/design.md](docs/design.md) (look and interaction) and [docs/security.md](docs/security.md) (threat model, including what is not a concern). Read the one your change touches.
 - Code: `src/RabbitEars.Core` (the TV as a state machine), `src/RabbitEars.Api` (server, SignalR hub, mpv), `web/src/app/` (TV page and remote).
 - Tests: `tests/RabbitEars.Tests` (xUnit), `web/e2e/` (Playwright, see [docs/browser-tests.md](docs/browser-tests.md)), `tests/test_*.py` (media scripts).
 - Setting up a box: [docs/box-setup.md](docs/box-setup.md).
