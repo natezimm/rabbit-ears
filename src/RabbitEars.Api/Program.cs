@@ -45,6 +45,7 @@ var app = builder.Build();
 RabbitEarsTelemetry.Observe(app.Services.GetRequiredService<TvService>());
 
 app.UseClientRateLimit(options.RateLimit);
+if (!options.Demo.Enabled) app.UseSameSiteControls();
 if (options.Demo.Enabled)
 {
     app.Use(async (context, next) =>

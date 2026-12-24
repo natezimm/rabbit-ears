@@ -22,6 +22,8 @@ The Mac and Windows packages are the box on one computer: they listen on loopbac
 
 **The box**
 
+- Remote buttons and rescans are refused when a browser says the request comes from another website (`SameSite.cs`). A
+  reverse proxy in front of the box must pass the original `Host` header, or the remote stops working.
 - Lineup changes need the `X-RabbitEars-Admin` header and a same-origin request, so another website open on the same
   network cannot make them.
 - The service runs as its own user, without access to home folders. External programs start from argument lists, never
@@ -40,6 +42,9 @@ The Mac and Windows packages are the box on one computer: they listen on loopbac
 
 - **Anyone on the home network can change the channel, edit the lineup or switch the box off.** It is a
   television in a shared room.
+- **DNS rebinding.** A website that points its own domain at the box's address would pass the same-site checks. It could
+  work the TV and edit the lineup, but not reach any other file. Closing it needs a list of names the box answers to,
+  which some households would have to maintain.
 - **A room id is a capability.** Whoever has the link can use that TV. It guards a toy, so that is enough
   ([ADR 0004](adr/0004-demo-rooms-are-not-authentication.md)).
 - **Home traffic is plain HTTP.** Nothing secret crosses it.
