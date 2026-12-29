@@ -35,7 +35,8 @@ trace ids.
 
 ## Turning it on
 
-For the demo, add to `demo/.env` beside `compose.yaml` and run `docker compose up -d` there:
+For the demo, add to `~/rabbit-ears-demo/.env` on the VM and restart it as
+[demo/README.md](../demo/README.md#one-time-setup) shows:
 
 ```sh
 OTEL_EXPORTER_OTLP_ENDPOINT=https://otlp-gateway-<region>.grafana.net/otlp

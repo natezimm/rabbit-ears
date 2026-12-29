@@ -68,7 +68,7 @@ jobs:
           fail-on-severity: high
           comment-summary-in-pr: on-failure
 
-  # The demo image as the server builds it: OS packages, the .NET runtime and shipped packages,
+  # The demo image as CI publishes it: OS packages, the .NET runtime and shipped packages,
   # checked by Grype for high or critical advisories that have a fix. Results also go to the
   # Security tab; an advisory with no fix yet is listed there without failing.
   image:

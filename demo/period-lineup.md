@@ -88,10 +88,10 @@ traversable and files readable by the container user.
 
 ## Activate on the VM
 
-After merging and updating `~/rabbit-ears`, retain the current image and save
-`demo/.env` privately for rollback. Record whether the current deployment uses
+The app itself is deployed by GitHub ([demo/README.md](README.md)). Save
+`~/rabbit-ears-demo/.env` privately for rollback. Record whether the current deployment uses
 generated media or a prepared mount. Keep the previous release directory.
-Set these entries in `demo/.env`, preserving other settings:
+Set these entries in that `.env`, preserving other settings:
 
 ```dotenv
 RABBIT_EARS_DEMO_PORT=8620
@@ -99,15 +99,13 @@ RABBIT_EARS_DEMO_MEDIA=/srv/rabbitears-demo/releases/period-01
 ```
 
 ```bash
-cd ~/rabbit-ears/demo
+cd ~/rabbit-ears-demo
 docker compose -f compose.yaml -f compose.media.yaml config
-docker compose -f compose.yaml -f compose.media.yaml up -d --build
-cd ..
-python3 scripts/verify-demo-release.py --base-url http://127.0.0.1:8620 --media-root /srv/rabbitears-demo/releases/period-01
+docker compose -f compose.yaml -f compose.media.yaml up -d --no-build
+python3 verify-demo-release.py --base-url http://127.0.0.1:8620 --media-root /srv/rabbitears-demo/releases/period-01
 ```
 
-The build can be skipped with `--no-build` only when the installed image already
-contains the required merged playback changes. Both Compose files are required
+Both Compose files are required
 for all subsequent updates using prepared media. Review resolved Compose config
 locally; do not publish private environment settings.
 
@@ -118,10 +116,10 @@ or repeated seeks. Passing CI is not evidence of deployed media.
 
 If validation fails, restore the saved `.env` and previous image as needed, then
 recreate with both Compose files for a previously mounted library. For the
-previous generated library, use:
+previous generated library, empty `RABBIT_EARS_DEMO_MEDIA=` in `.env` and use:
 
 ```bash
-cd ~/rabbit-ears/demo
+cd ~/rabbit-ears-demo
 docker compose -f compose.yaml up -d --force-recreate --no-build
 ```
 

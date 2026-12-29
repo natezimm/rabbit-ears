@@ -43,6 +43,8 @@ ENV Urls=http://0.0.0.0:8080 \
     Box__Picture__Transition=static \
     Box__RateLimit__RequestsPerSecond=10 \
     Box__RateLimit__Burst=200
+# Links the package to this repository, and tells demo/storage.py which images are ours to clean up.
+LABEL org.opencontainers.image.source=https://github.com/natezimm/rabbit-ears
 EXPOSE 8080
 USER $APP_UID
 ENTRYPOINT ["dotnet", "RabbitEars.Api.dll"]

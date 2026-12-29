@@ -57,7 +57,10 @@ Measure the mounted clips and staging playback before release.
 fixed reason labels. It records no IPs, room IDs, titles or payloads. Existing
 health checks remain lightweight. No public diagnostics endpoint is added.
 
-## Deployment verification, which merging does not perform
+## Deployment verification by hand
+
+Merging deploys the app and checks its health and release ([README.md](README.md#how-an-update-reaches-the-site)).
+It does not do the checks below.
 
 These are trial budgets. A passing test suite does not establish that a shared
 VM can support the proposed load. Use a separate staging instance/container;
@@ -89,7 +92,7 @@ do not load-test the public site or build alongside another portfolio project.
    Wheelhouse. Record date, image ID, settings, measurements and results here
    or in the release record.
 7. Roll back to the saved image/config if checks fail. For unexpected traffic,
-   stop only the Rabbit Ears service using the same Compose files used to start
+   add `RABBIT_EARS_DEPLOYS=off` to `~/rabbit-ears-demo/.env`, or the next merge starts it again, then stop only the Rabbit Ears service using the same Compose files used to start
    it (`docker compose ... stop rabbit-ears`). Leave the other projects running.
 
 Application caps cannot eliminate egress charges or network-level attacks.
