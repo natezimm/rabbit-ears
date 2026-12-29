@@ -223,23 +223,24 @@ flowchart LR
   CI --> Web["web<br/>Playwright: real app + API,<br/>desktop and phone"]
   CI --> MediaPrep["media-preparation<br/>Python unittest + ffmpeg"]
   CI --> Image["demo-image<br/>build container, smoke test,<br/>verify release and byte ranges"]
-  Backend & Web & MediaPrep & Image --> Main["merge to main"]
-  Main --> Operator["Operator release on the VM<br/>demo/release-checklist.md"]
-  Operator --> Site["rabbitears.nathanzimmerman.com<br/>nginx + HTTPS to 127.0.0.1:8620"]
+  Backend & Web & MediaPrep & Image --> Main["merge to main,<br/>tested again"]
+  Main --> Publish["publish<br/>tag the tested image in GHCR"]
+  Publish --> Deploy["deploy<br/>demo/deploy.sh on the VM:<br/>pull, start, verify or roll back"]
+  Deploy --> Site["rabbitears.nathanzimmerman.com<br/>nginx + HTTPS to 127.0.0.1:8620"]
   Main --> BoxDeploy["scripts/deploy.sh YOU@box<br/>self-contained publish + install.sh"]
   BoxDeploy --> Box["Mini PC<br/>systemd service + kiosk mpv"]
 
   classDef site fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
   classDef delivery fill:#f3e8ff,stroke:#7e22ce,color:#581c87
   classDef server fill:#ffedd5,stroke:#c2410c,color:#7c2d12
-  class PR,CI,Backend,Web,MediaPrep,Image,Main,Operator,BoxDeploy delivery
+  class PR,CI,Backend,Web,MediaPrep,Image,Main,Publish,Deploy,BoxDeploy delivery
   class Site site
   class Box server
 ```
 
-Both releases are manual steps. The demo is released by an operator
-following [the release checklist](../demo/release-checklist.md), which keeps a
-rollback point; the box is updated from a laptop with `scripts/deploy.sh`.
+The demo deploys itself after each merge
+([ADR 0007](adr/0007-github-builds-the-demo.md)); its videos are changed by hand with
+[the media checklist](../demo/release-checklist.md). The box is updated from a laptop with `scripts/deploy.sh`.
 
 ## Source boundaries
 

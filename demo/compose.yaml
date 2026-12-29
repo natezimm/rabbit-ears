@@ -1,12 +1,13 @@
-# Runs the public demo site on a server that already hosts other things,
-# built from this checkout. See demo/README.md.
+# Runs the public demo site on a server that already hosts other things. GitHub builds the image and
+# demo/deploy.sh starts it here; nothing is built on the server. See demo/README.md.
 #
-#   docker compose up -d --build     build and start it; it comes back after reboots
-#   git pull && docker compose up -d --build && python3 storage.py cleanup     update after a merge
+# The name was the folder's, `demo`, before deploys moved to a folder of their own. Keeping it lets a
+# deploy replace the container that is already running instead of colliding with it on the port.
+name: demo
 services:
   rabbit-ears:
-    build: ..
-    image: rabbit-ears
+    # deploy.sh sets this in .env. The default is an image built by hand: docker build -t rabbit-ears .
+    image: ${RABBIT_EARS_IMAGE:-rabbit-ears}
     restart: unless-stopped
     # Only the reverse proxy talks to it. 8620 avoids other apps on the shared VM.
     ports:

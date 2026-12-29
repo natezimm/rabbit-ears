@@ -1,14 +1,14 @@
-# Rabbit Ears demo production release and rollback checklist
+# Rabbit Ears demo media release and rollback checklist
 
-This is a procedure an operator runs by hand for the existing shared GCP VM, not an automated deployment. CI validates disposable Docker containers only; it never touches the public site. The production host port stays 127.0.0.1:8620, behind nginx/HTTPS, with container port 8080 and a 256 MiB container memory cap.
+Use this to change the videos on the shared GCP VM. An operator runs it by hand. The app itself needs none of it: GitHub builds and deploys that after each merge, with its own checks and rollback ([demo/README.md](README.md#how-an-update-reaches-the-site)). The production host port stays 127.0.0.1:8620, behind nginx/HTTPS, with container port 8080 and a 256 MiB container memory cap.
 
 ## 1. Preflight before changing anything
 
-Run these on the VM from `~/rabbit-ears/demo`. Record command outputs and the currently running image/commit as your rollback point:
+Run these on the VM from `~/rabbit-ears-demo`. Record command outputs and the currently running image/commit as your rollback point:
 
 ```bash
 date -Iseconds
-git rev-parse HEAD
+grep RABBIT_EARS_IMAGE .env   # the commit running now
 docker compose -f compose.yaml ps
 docker inspect --format '{{.Image}}' "$(docker compose -f compose.yaml ps -q rabbit-ears)"
 docker stats --no-stream
@@ -22,7 +22,7 @@ curl -fsS http://127.0.0.1:8620/api/demo/credits
 
 Verify the real public HTTPS address as well, and verify nginx still proxies SignalR WebSockets and HTTP media byte-range responses. The repo supplies `demo/nginx.conf`, but it is only a template: do not overwrite a working host configuration without comparing the two. Do not forward port 8620 publicly; it must bind to localhost.
 
-Check that there is enough disk space for the new video directory plus at least one previous release. Video egress, not RAM, may dominate cost. Avoid rebuilding Node/.NET/Docker on the 1-2 GiB shared VM if RAM and swap are insufficient; build the release image elsewhere if needed.
+Check that there is enough disk space for the new video directory plus at least one previous release. Video egress, not RAM, may dominate cost. Never build the image on the shared VM; a build starves the other sites.
 
 ## 2. Stage media in a new directory
 
@@ -33,7 +33,7 @@ Transfer the complete prepared directory (including dotfiles) into a new VM dire
 On the VM, before switching the container:
 
 ```bash
-python3 ../scripts/verify-demo-release.py --help   # available after repository update
+python3 verify-demo-release.py --help
 ls -la /srv/rabbitears-demo/releases/library-2026-10-a/
 ```
 
@@ -41,7 +41,7 @@ The release verifier checks both the staged directory and the running API, so ru
 
 ## 3. Record configuration and deploy
 
-In `~/rabbit-ears/demo/.env`, record the old values and set:
+In `~/rabbit-ears-demo/.env`, record the old values and set:
 
 ```dotenv
 RABBIT_EARS_DEMO_PORT=8620
@@ -55,7 +55,7 @@ docker compose -f compose.yaml -f compose.media.yaml config --quiet
 docker compose -f compose.yaml -f compose.media.yaml config
 ```
 
-The combined configuration must have a read-only bind mount at `/srv/rabbitears/media` with `Box__Demo__RequireApprovedMedia=true`, and bind host port 8620 to `127.0.0.1`. The extra override matters because an ordinary `docker compose up` would lose the media mount. Use an image you've built and verified separately, then:
+The combined configuration must have a read-only bind mount at `/srv/rabbitears/media` with `Box__Demo__RequireApprovedMedia=true`, and bind host port 8620 to `127.0.0.1`. The extra override matters because an ordinary `docker compose up` would lose the media mount. Then:
 
 ```bash
 docker compose -f compose.yaml -f compose.media.yaml up -d --no-build
@@ -68,7 +68,7 @@ This recreates the container when the mount changes, but leaves nginx, other app
 With `RABBIT_EARS_DEMO_MEDIA` pointing to the active release:
 
 ```bash
-python3 ../scripts/verify-demo-release.py \
+python3 verify-demo-release.py \
   --base-url http://127.0.0.1:8620 \
   --media-root "$RABBIT_EARS_DEMO_MEDIA" \
   --expect-channels 5 \
@@ -85,21 +85,21 @@ If any critical check fails, stop using the new library and restore the previous
 
 ```bash
 docker compose -f compose.yaml -f compose.media.yaml up -d --no-build --force-recreate
-python3 ../scripts/verify-demo-release.py \
+python3 verify-demo-release.py \
   --base-url http://127.0.0.1:8620 \
   --media-root /path/to/previous/approved/library
 ```
 
-To fall back to the generated test-pattern default, leave out the media override and recreate the container:
+To fall back to the generated test-pattern default, empty `RABBIT_EARS_DEMO_MEDIA=` in `.env`, or the next deploy mounts the library again. Then leave out the media override and recreate the container:
 
 ```bash
 docker compose -f compose.yaml up -d --no-build --force-recreate
-python3 ../scripts/verify-demo-release.py --base-url http://127.0.0.1:8620
+python3 verify-demo-release.py --base-url http://127.0.0.1:8620
 ```
 
 The generated-only fallback must not require a mounted prepared library. Verify the image, port and proxy after rollback; do not delete either release until all checks pass.
 
-To roll back code as well as media, restore the previously recorded Git commit or image tag and match the same Compose configuration to the version of metadata it supports. Do not run destructive `docker system prune` on the shared VM as part of recovery. `demo/storage.py cleanup` removes untagged images more than 7 days old, which includes the image a rebuild replaced; to keep it as a rollback point, tag it first (`docker tag <image id> rabbit-ears:previous`), or rebuild from the recorded commit.
+To roll back code as well as media, re-run the earlier commit's `deploy` job in GitHub Actions; it uses the media path in `.env` at that moment. Do not run destructive `docker system prune` on the shared VM as part of recovery. `storage.py cleanup` removes unused Rabbit Ears images more than 7 days old; earlier ones stay in GitHub's registry.
 
 ## 6. CI evidence and release status
 
@@ -111,4 +111,4 @@ Every PR should pass:
 - Docker image smoke: generated default clips, the demo page at `/` and API health
 - Prepared-media integration: a disposable rights-free test pattern is converted by `prepare-demo-media.py`, mounted read-only with strict approval, and checked by the release verifier for credits and 206 byte ranges
 
-CI does not check a deployment to the GCP VM, physical mpv or Flirc hardware, Safari or Firefox, legal clearance, or behavior on a home network. Record those separately. Keep the code PR separate from any media-content publication.
+On `main`, the `deploy` job then checks the container on the GCP VM and the public address. CI does not check physical mpv or Flirc hardware, Safari or Firefox, legal clearance, or behavior on a home network. Record those separately. Keep the code PR separate from any media-content publication.

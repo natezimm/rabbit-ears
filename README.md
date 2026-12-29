@@ -137,6 +137,8 @@ Every pull request and every push to `main` runs four CI jobs
 - `demo-image`: builds the container, smoke tests it, and verifies the release
   and byte-range media serving.
 
+On `main`, `publish` and `deploy` then put the tested image on the demo site.
+
 [desktop.yml](.github/workflows/desktop.yml) packages the Mac and Windows
 launchers and smoke tests them with real mpv and ffprobe after each merge
 (Windows only), weekly, and on pull requests that change the launcher, packaging
@@ -157,8 +159,9 @@ walk-through. At home it is for the local network only, so do not expose port
 5080 to the internet.
 
 **The demo site.** The [`Dockerfile`](Dockerfile) builds the whole app into
-one container in demo mode, released by hand on a VM behind nginx with a
-rollback point. [demo/README.md](demo/README.md) has the hosting steps, real
+one container in demo mode. GitHub builds it after each merge, and a VM behind
+nginx downloads and starts it, going back to the previous image if its checks fail.
+[demo/README.md](demo/README.md) has the hosting steps, real
 content, and the [release checklist](demo/release-checklist.md).
 
 ## Project layout

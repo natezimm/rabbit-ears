@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Free disk on the shared VM after a demo update: old media releases, dangling images and build cache.
+"""Free disk on the shared VM after a demo update: old media releases, images and build cache.
 
     python3 storage.py plan       list what would go, change nothing
     python3 storage.py cleanup    remove it
@@ -11,9 +11,12 @@ import argparse
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import time
 
 RETENTION_DAYS = 7
+# Set on the image by the Dockerfile; tells this app's images from the other apps' on the same VM.
+SOURCE_LABEL = 'org.opencontainers.image.source=https://github.com/natezimm/rabbit-ears'
 DEMO = Path(__file__).resolve().parent
 
 
@@ -45,12 +48,13 @@ def stale_releases(active, now):
 
 
 def docker_commands():
-    # Each `up --build` leaves the replaced image untagged and its build layers cached. Neither is
-    # used by a container, and other apps' tagged images are untouched, so this is safe on the
-    # shared VM; a week of cache keeps the next rebuild fast.
+    # Each deploy leaves the replaced image behind under its commit's tag, and a build run here by hand
+    # leaves an untagged image and its layers. Docker never prunes an image a container uses, and the
+    # label keeps other apps' tagged images out of it, so this is safe on the shared VM.
     until = f'until={RETENTION_DAYS * 24}h'
     return [
         ['docker', 'image', 'prune', '--force', '--filter', until],
+        ['docker', 'image', 'prune', '--all', '--force', '--filter', until, '--filter', f'label={SOURCE_LABEL}'],
         ['docker', 'builder', 'prune', '--force', '--filter', until],
     ]
 
@@ -66,15 +70,22 @@ def main(argv=None):
     stale = stale_releases(active, time.time()) if active and active.is_dir() else []
     if not active:
         print('No RABBIT_EARS_DEMO_MEDIA set; no media releases to check')
+    failed = False
     for path in stale:
         print(f'{"Removing" if apply else "Would remove"} media release {path.name}')
         if apply:
-            shutil.rmtree(path)
+            try:
+                shutil.rmtree(path)
+            except OSError as error:
+                # The images below still have to go, or the disk fills with every deploy.
+                failed = True
+                print(f'Could not remove {path.name}: {error}')
     for command in docker_commands():
         print(('Running ' if apply else 'Would run ') + ' '.join(command))
         if apply:
             subprocess.run(command, check=True)
+    return 1 if failed else 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

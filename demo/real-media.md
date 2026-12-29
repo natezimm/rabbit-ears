@@ -72,17 +72,17 @@ directory on the VM, for example `/srv/rabbitears-demo/releases/library-01`.
 Make directories traversable and videos/metadata readable by the container's
 non-root user. Do not copy your private original media collection.
 
-In `~/rabbit-ears/demo/.env`, set:
+In `~/rabbit-ears-demo/.env`, set:
 
 ```dotenv
 RABBIT_EARS_DEMO_PORT=8620
 RABBIT_EARS_DEMO_MEDIA=/srv/rabbitears-demo/releases/library-01
 ```
 
-After updating the app to the version supporting prepared metadata, run:
+Then run:
 
 ```bash
-cd ~/rabbit-ears/demo
+cd ~/rabbit-ears-demo
 docker compose -f compose.yaml -f compose.media.yaml config
 docker compose -f compose.yaml -f compose.media.yaml up -d --no-build
 curl -fsS http://127.0.0.1:8620/api/health
@@ -90,13 +90,15 @@ curl -fsS http://127.0.0.1:8620/api/library
 curl -fsS http://127.0.0.1:8620/api/demo/credits
 ```
 
-Use both compose files for future updates. The bind mount replaces the
+Later deploys from GitHub keep this mount, because `deploy.sh` reads the same `.env`. Use both
+compose files in anything you run by hand. The bind mount replaces the
 generated library read-only. In version 2, only approved files listed
 in prepared metadata are discoverable or streamable; unexpected files are excluded. The server scans it at startup; no public rescan
 or admin write endpoint is enabled. To change the library, prepare/copy a new
 release directory, change the `.env` path, and recreate the container. Keep the
 old directory for rollback; `python3 storage.py cleanup` removes releases more
-than 7 days old, sparing the active one and the newest before it. To restore generated clips, run
+than 7 days old, sparing the active one and the newest before it. To restore generated clips, empty
+`RABBIT_EARS_DEMO_MEDIA=` in `.env`, or the next deploy mounts the library again, and run
 `docker compose -f compose.yaml up -d --force-recreate --no-build`.
 
 Check the public page, its Media credits section, channel changes and seeking.

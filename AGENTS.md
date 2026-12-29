@@ -99,7 +99,8 @@ dotnet test --filter "FullyQualifiedName~ShuffleDeckTests"                      
   `python3 -m unittest discover -s tests -p 'test_*.py'` with ffmpeg installed.
 - `docker build -t rabbit-ears . && docker run --rm -p 8080:8080 rabbit-ears` runs
   the public demo site (see "Demo mode" below). `demo/` has the compose file and
-  nginx config for hosting it.
+  nginx config for hosting it. A push to `main` that passes CI publishes that image to GHCR and
+  deploys it with `demo/deploy.sh`; never build on the VM, which other sites share.
 - `.github/workflows/security.yml` runs CodeQL (C#, TypeScript, Python, the
   workflows), a Grype scan of the demo image, GitHub's dependency review on pull requests and an audit of NuGet
   and shipped npm packages for high or critical advisories, on pull requests,

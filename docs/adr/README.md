@@ -12,3 +12,4 @@ for diagrams.
 | [0004](0004-demo-rooms-are-not-authentication.md) | Demo rooms isolate visitors but are not authentication |
 | [0005](0005-desktop-launcher-owns-the-session.md) | Desktop launcher owns the API and player session |
 | [0006](0006-opentelemetry-off-unless-asked.md) | OpenTelemetry is off unless an endpoint is set |
+| [0007](0007-github-builds-the-demo.md) | GitHub builds the demo's image; the VM only runs it |

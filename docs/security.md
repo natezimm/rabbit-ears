@@ -37,6 +37,10 @@ The Mac and Windows packages are the box on one computer: they listen on loopbac
 - The container is read-only with no capabilities, and listens only on loopback behind nginx. nginx must set
   `X-Forwarded-For`, never append to it; trusting that header is safe only in this layout.
 - Tapes stay in the visitor's browser. The server gets random ids and names.
+- GitHub deploys the demo over SSH ([ADR 0007](adr/0007-github-builds-the-demo.md)). The key signs in to the shared VM as
+  a user who can run Docker, so it can reach every app there. It lives only in the `production` environment, which only
+  `main` may use, and `GCP_KNOWN_HOSTS` pins the VM's host key.
+- The VM starts an image only if it is the exact digest CI tested. Its registry token is the job's own and expires with it.
 
 ## Accepted risks
 
