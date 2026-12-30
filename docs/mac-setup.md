@@ -21,8 +21,8 @@ bash scripts/publish-mac.sh osx-arm64
 ./publish/mac/osx-arm64/Rabbit-Ears.command
 ```
 
-An Intel build uses `osx-x64` in both commands. The CI job builds and tests Apple
-silicon; Intel packages build but need their own manual check.
+An Intel build uses `osx-x64` in both commands. The CI job builds and
+tests the Intel package, and the Apple silicon one when it is started by hand.
 The output is self-contained for .NET and the web UI. It still requires mpv and
 ffprobe (provided by ffmpeg). You can move the **whole** `osx-arm64` folder anywhere
 and double-click `Rabbit-Ears.command` in Finder. Keep its `app/` and `launcher/`
