@@ -78,7 +78,8 @@ dotnet test --filter "FullyQualifiedName~ShuffleDeckTests"                      
   pull requests that change Core or its tests, every Sunday and on demand; it reports and never fails a build.
   `desktop.yml` builds and smoke tests the Mac and Windows packages after each merge (Windows only), weekly,
   and on pull requests that touch the launcher, packaging or mpv driver; it is kept off other pull requests because
-  hosted macOS runners are sometimes unavailable. It keeps the packages only when run by hand, for a day,
+  hosted macOS runners are sometimes unavailable. The Mac job tests the Intel package on an Intel runner,
+  because GitHub often has no free Apple silicon one; a run by hand tests Apple silicon. It keeps the packages only when run by hand, for a day,
   because they are about 250 MB a run and count against the account's Actions storage.
 - The web app is linted (angular-eslint, stylelint) and formatted (Prettier); CI fails on either.
   Design tokens (colours, type steps, radii, focus ring) live on `:root` in
